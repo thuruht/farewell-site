@@ -453,7 +453,7 @@ function renderMenus() {
 
   if (!menu) {
     wrap.append(
-      emptyState(`No ${state.menuKind} menu is set up for ${titleCase(state.menuVenue)} yet. Run the 0002 migration, or add items after the menu exists.`)
+      emptyState(`No ${state.menuKind} menu is set up for ${titleCase(state.menuVenue)} yet.`)
     );
     return;
   }
