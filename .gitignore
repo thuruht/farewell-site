@@ -36,3 +36,7 @@ scripts/flyer-eater/.state.json
 arcade-games-master/
 browser-games-main/
 *.zip
+
+# Nested independent repos (local only — gitlinks break Workers Builds clone)
+flyer_eater/
+farwhy_uni/
