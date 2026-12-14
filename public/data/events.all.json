@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 1,
     "timezone": "America/Chicago",
-    "last_published": "2026-12-14T18:30:52.731Z",
+    "last_published": "2026-12-14T18:45:38.053Z",
     "source": "exported-from-farwhy_uni-d1",
     "kind": "all"
   },
@@ -6071,6 +6071,24 @@
       "slack_ts": "1785795712.973119"
     },
     {
+      "id": "event_4442d394-3788-4254-bc46-8a4ea0e1f638",
+      "title": "Wed, Sep 23",
+      "date": "2026-09-23",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "howdy",
+      "imageUrl": "/img/flyers/bea615a7eae50dcb368963e71770c65a722753663f71b2388f708ac0be5005bb.jpg",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "All ages",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1789958967.883199"
+    },
+    {
       "id": "event_672dc0f4-3c13-493b-bc96-3c9c6d84ab40",
       "title": "Savage Little Suckers / Meat Cleaver / Total Sham",
       "date": "2026-09-26",
@@ -6087,6 +6105,24 @@
       "is_featured": false,
       "source": "flyer-eater",
       "slack_ts": "1788026179.401069"
+    },
+    {
+      "id": "event_27a729fd-5feb-43b3-b214-d706b14478ef",
+      "title": "Mon, Sep 28",
+      "date": "2026-09-28",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "farewell",
+      "imageUrl": "/img/flyers/5d9c55e61e6639a5cb4724d24da0053874647ec3c30b2a3be08a2672a35741c2.png",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "No re-entry to Farewell if under 21",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1789499975.371379"
     },
     {
       "id": "event_eef24928-2a28-4f84-861f-4d834ae80c34",
@@ -6177,6 +6213,24 @@
       "slack_ts": "1786919192.868999"
     },
     {
+      "id": "event_68a3f746-4c71-45d9-8eaa-b275cd70b2fe",
+      "title": "Sun, Oct 4",
+      "date": "2026-10-04",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "farewell",
+      "imageUrl": "/img/flyers/84cf3d2829f14daf812e8c3a44405a375d60f3bd3b8c7c0e4c781e5b3c5bd7d8.jpg",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "No re-entry to Farewell if under 21",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1789499838.313629"
+    },
+    {
       "id": "event_d470774c-c333-4dca-98ba-c36e2bdacb1e",
       "title": "Camping In Alaska / Field Creek / Ernie Miller",
       "date": "2026-10-05",
@@ -6241,6 +6295,42 @@
       "slack_ts": "1786501770.551769"
     },
     {
+      "id": "event_c66a188b-aa5b-416a-a86d-b4aa8fca7284",
+      "title": "Thu, Oct 8",
+      "date": "2026-10-08",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "howdy",
+      "imageUrl": "/img/flyers/3aec34acf2822534bc8623c48451ba61b376fd075150b526fc6529d0f4d1d0d4.jpg",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "All ages",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1791161517.062309"
+    },
+    {
+      "id": "event_88cf2951-007a-4421-9841-c852f545aa47",
+      "title": "Thu, Oct 8",
+      "date": "2026-10-08",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "farewell",
+      "imageUrl": "/img/flyers/ab1758239a88272abb866682347db3096e1e1afb51835a3cde716abe4b668f7c.jpg",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "No re-entry to Farewell if under 21",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1791244284.097509"
+    },
+    {
       "id": "event_3667bad5-8692-4a8a-b652-35feedfb7004",
       "title": "Aseethe / Electrogong / Thea Maloney",
       "date": "2026-10-09",
@@ -6261,6 +6351,24 @@
       "is_featured": false,
       "source": "flyer-eater",
       "slack_ts": "1786065183.262739"
+    },
+    {
+      "id": "event_475d1380-9577-4cd8-ad3e-0698165894e5",
+      "title": "Sat, Oct 10",
+      "date": "2026-10-10",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "farewell",
+      "imageUrl": "/img/flyers/ec528759444f20462e8ca5dfd9748f9279066f4d0c6412c41f0df9f1b5cd77c3.jpg",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "No re-entry to Farewell if under 21",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1789958704.167689"
     },
     {
       "id": "event_1aa369da-3568-42b6-882a-8c245f452114",
