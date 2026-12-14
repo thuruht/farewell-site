@@ -200,7 +200,7 @@ function renderCalendar() {
 
   if (months.length === 0) {
     box.classList.remove("two-up");
-    box.innerHTML = '<p class="calendar-empty">No calendar image posted yet. Check back soon.</p>';
+    box.innerHTML = '<p class="calendar-empty">No calendar image posted yet.</p>';
     if (heading) heading.textContent = "Calendar";
     if (note) { note.textContent = ""; note.hidden = true; }
     if (download) download.hidden = true;
@@ -693,7 +693,7 @@ async function submitNote(event) {
   const text = (textEl?.value || "").trim().slice(0, 240);
 
   if (!text) {
-    if (statusEl) { statusEl.textContent = "Please write a note first."; statusEl.className = "status error"; }
+    if (statusEl) { statusEl.textContent = "Write a note first."; statusEl.className = "status error"; }
     return;
   }
 
@@ -778,7 +778,7 @@ async function init() {
     state.archive = Array.isArray(archiveData.events) ? archiveData.events.map(normalizeEvent) : [];
   } catch (err) {
     console.error(err);
-    setStatus("events-status", "Could not load site data. Please refresh or check back soon.", "error");
+    setStatus("events-status", "Could not load site data. Try refreshing.", "error");
     setStatus("menu-status", "Could not load menu data.", "error");
     state.site = { site: { name: "Farewell / Howdy", tagline: "Live music, drinks, food, and community." }, meta: {} };
     state.events = [];

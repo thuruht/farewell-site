@@ -529,7 +529,7 @@ async function handleSubmit(event) {
     } else if (error.message === "Nothing to post") {
       setStatus("Add a few words or a drawing.", "error");
     } else {
-      setStatus("Could not post that. Please try again.", "error");
+      setStatus("Could not post that. Try again.", "error");
     }
     console.warn("Community post failed:", error);
   } finally {

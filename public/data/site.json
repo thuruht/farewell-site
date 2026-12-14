@@ -44,54 +44,226 @@
   "menus": {
     "drinks": {
       "title": "Drinks",
-      "venue": "both",
-      "updated_at": "2026-12-08",
+      "venue": "farewell",
+      "updated_at": "2026-12-14T16:32:30.701367Z",
       "notes": "Selection rotates. Ask staff for current taps and specials.",
       "categories": [
         {
-          "name": "Cocktails",
+          "name": "Booze-Free",
           "items": [
             {
-              "name": "Stray Dog",
-              "description": "Tito's vodka, kahlua, non-dairy milk.",
-              "price": "$9",
-              "tags": [],
-              "status": "active"
+              "name": "Athletics",
+              "price": "$5"
             },
             {
-              "name": "Cransylvania",
-              "description": "Old Grand-Dad bourbon, cranberry, lemon, maple, sparkling water.",
-              "price": "$9",
-              "tags": [],
-              "status": "active"
+              "name": "Coors Edge N/A",
+              "price": "$4"
             },
             {
-              "name": "Rye & Gosling",
-              "description": "Roulette rye, lime, ginger beer, aromatic bitters.",
-              "price": "$7",
-              "tags": [],
-              "status": "active"
+              "name": "Red Bull",
+              "price": "$5"
+            },
+            {
+              "name": "AriZona Iced Tea",
+              "price": "$2.5"
+            },
+            {
+              "name": "Yerba Mate",
+              "price": "$5"
+            },
+            {
+              "name": "Waterloo",
+              "price": "$2"
+            },
+            {
+              "name": "Coke",
+              "price": "$2"
+            },
+            {
+              "name": "Diet Coke",
+              "price": "$2"
+            },
+            {
+              "name": "Sprite",
+              "price": "$2"
+            },
+            {
+              "name": "Ginger Ale",
+              "price": "$2"
+            },
+            {
+              "name": "Casamara",
+              "price": "$6"
             }
           ]
         },
         {
-          "name": "Beer & NA",
+          "name": "Boulevard",
           "items": [
             {
-              "name": "Rotating Draft / Cans",
-              "description": "Ask for current options.",
-              "price": "varies",
-              "tags": [],
-              "status": "active"
+              "name": "Wheat",
+              "price": "$5"
             },
             {
-              "name": "NA Options",
-              "description": "Non-alcoholic selections available.",
-              "price": "varies",
-              "tags": [
-                "na"
-              ],
-              "status": "active"
+              "name": "Pale Ale",
+              "price": "$5"
+            },
+            {
+              "name": "Tank 7",
+              "price": "$7"
+            },
+            {
+              "name": "Space Camper",
+              "price": "$5"
+            },
+            {
+              "name": "Quirk",
+              "price": "$6"
+            }
+          ]
+        },
+        {
+          "name": "Cocktails",
+          "items": [
+            {
+              "name": "STRAY DOG",
+              "price": "$9",
+              "description": "Tito's vodka, kahlua, non-dairy milk."
+            },
+            {
+              "name": "CRANSYLVANIA",
+              "price": "$9",
+              "description": "Old grandad bourbon, cranberry juice, lemon juice, maple syrup, sparkling water."
+            },
+            {
+              "name": "RYE & GOSLING",
+              "price": "$7",
+              "description": "Roulette rye, lime juice, ginger beer, aromatic bitters."
+            },
+            {
+              "name": "LEAKY ROOF",
+              "price": "$9",
+              "description": "Farewell's mystery liquor concoction, triple sec, sweet n' sour, cola."
+            },
+            {
+              "name": "YUPPIE SPEEDBALL",
+              "price": "$9",
+              "description": "Jose cuervo blanco tequila, revel berry yerba mate, pear liquor, grenadine."
+            },
+            {
+              "name": "WELL SHOT",
+              "price": "$4"
+            },
+            {
+              "name": "WELL MIX",
+              "price": "$5"
+            }
+          ]
+        },
+        {
+          "name": "Craft/Import",
+          "items": [
+            {
+              "name": "Modelo",
+              "price": "$5"
+            },
+            {
+              "name": "Victoria",
+              "price": "$5"
+            },
+            {
+              "name": "Guinness",
+              "price": "$6"
+            },
+            {
+              "name": "Stella",
+              "price": "$5"
+            },
+            {
+              "name": "Blue Moon",
+              "price": "$6"
+            },
+            {
+              "name": "Founder's IPA",
+              "price": "$5"
+            },
+            {
+              "name": "Lagunita's IPA",
+              "price": "$5"
+            },
+            {
+              "name": "Sea Quench Sour",
+              "price": "$6"
+            },
+            {
+              "name": "Angry Orchard",
+              "price": "$5"
+            },
+            {
+              "name": "Blake's Ciders",
+              "price": "$7"
+            },
+            {
+              "name": "Stiegl Radler",
+              "price": "$8"
+            }
+          ]
+        },
+        {
+          "name": "Domestics",
+          "items": [
+            {
+              "name": "Hamm's",
+              "price": "$3"
+            },
+            {
+              "name": "PBR",
+              "price": "$5"
+            },
+            {
+              "name": "Rolling Rock",
+              "price": "$4"
+            },
+            {
+              "name": "Miller Lite",
+              "price": "$5"
+            },
+            {
+              "name": "Bud Light",
+              "price": "$6"
+            },
+            {
+              "name": "Bud Heavy",
+              "price": "$6"
+            },
+            {
+              "name": "Coors Banquet",
+              "price": "$5"
+            },
+            {
+              "name": "Michelob",
+              "price": "$6"
+            },
+            {
+              "name": "Yeungling",
+              "price": "$5"
+            },
+            {
+              "name": "Twisted Tea",
+              "price": "$5"
+            }
+          ]
+        },
+        {
+          "name": "Seasonal",
+          "items": [
+            {
+              "name": "TL Monk & Honey",
+              "price": "$6"
+            },
+            {
+              "name": "Mother's Coffee Stout",
+              "price": "$5"
             }
           ]
         }
@@ -99,33 +271,16 @@
     },
     "food": {
       "title": "Food",
-      "venue": "both",
-      "updated_at": "2026-12-08",
-      "notes": "Food menu coming online. Update these items in CMS/admin publish flow.",
+      "venue": "farewell",
+      "updated_at": "2026-12-14T16:32:30.701395Z",
+      "notes": "Dogs and stuff. Maybe a grilled cheese?",
       "categories": [
-        {
-          "name": "Snacks",
-          "items": [
-            {
-              "name": "Chips & Salsa",
-              "description": "House snack option (sample placeholder).",
-              "price": "$5",
-              "tags": [
-                "veg"
-              ],
-              "status": "active"
-            }
-          ]
-        },
         {
           "name": "Hot Food",
           "items": [
             {
-              "name": "Special",
-              "description": "Ask staff about current food offering.",
-              "price": "MP",
-              "tags": [],
-              "status": "active"
+              "name": "Hot dogs & stuff",
+              "description": "Maybe a grilled cheese?"
             }
           ]
         }

@@ -25,6 +25,14 @@
     {
       "pattern": "admin.farewellcafe.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "farewellcafe.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.farewellcafe.com",
+      "custom_domain": true
     }
   ]
 }

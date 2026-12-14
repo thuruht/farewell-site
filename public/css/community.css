@@ -139,7 +139,6 @@
   to { opacity: 1; transform: rotate(var(--note-tilt)) scale(1); }
 }
 
-.notes-rules { margin: 0.75rem 0 0; max-width: 46rem; }
 .note-wall:empty { min-height: 0; padding: 0; }
 .wall-empty {
   margin: 0;
