@@ -10,14 +10,6 @@
   color: #f5f1e8ff;
   text-shadow: 0 0 22px var(--glow), 4px 4px 0 var(--glow-2);
 }
-.community-lede {
-  max-width: 44rem;
-  margin: 0.65rem 0 0;
-  color: #f5f1e8d0;
-  font-size: 1.02rem;
-  line-height: 1.55;
-}
-
 .community-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 1fr);
