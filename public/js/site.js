@@ -297,7 +297,10 @@ function setupVenueSwitch() {
       btn.setAttribute("aria-pressed", String(active));
     });
     const venueSelect = qs("venue-select");
-    if (venueSelect) venueSelect.value = v;
+    if (venueSelect) {
+      venueSelect.value = v;
+      venueSelect.dataset.venue = v;
+    }
     try { localStorage.setItem("fwhy_venue_filter_v1", v); } catch {}
     applyVenueTheme(v);
     renderEvents();
@@ -309,6 +312,7 @@ function setupVenueSwitch() {
   const venueSelect = qs("venue-select");
   if (venueSelect) {
     venueSelect.value = initial;
+    venueSelect.dataset.venue = initial;
     venueSelect.addEventListener("change", () => setVenue(venueSelect.value));
   }
 

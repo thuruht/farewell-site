@@ -190,6 +190,8 @@ a.venue-chip.howdy:hover { background: linear-gradient(rgba(11,11,14,.64), rgba(
   .show-filters-pills { display: none; }
   .show-filters-selects { display: flex; flex: 1 1 auto; gap: 0.45rem; min-width: 0; }
 }
+.show-filters-selects select#venue-select[data-venue="farewell"] { color: var(--farewell); font-family: var(--font-farewell); text-transform: uppercase; letter-spacing: 0.04em; }
+.show-filters-selects select#venue-select[data-venue="howdy"] { color: var(--howdy); font-family: var(--font-howdy); text-transform: uppercase; letter-spacing: 0.04em; }
 .show-panels.split-mode { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }@media (max-width: 900px){ .show-panels.split-mode { grid-template-columns: 1fr; } }
 .filter-buttons { display: flex; gap: 0.5rem; flex-wrap: nowrap; flex: none; }
 
@@ -233,8 +235,10 @@ a.venue-chip.howdy:hover { background: linear-gradient(rgba(11,11,14,.64), rgba(
 
 .filter-button,
 .tab { min-height: 2.75rem; padding: 0 1rem; font-size: 0.88rem; }
-.filter-button-farewell { font-family: "db", "ds", serif; }
-.filter-button-howdy { font-family: "mrt", "hnb2", sans-serif; }
+.filter-button-farewell { font-family: var(--font-farewell); color: var(--farewell); text-transform: uppercase; letter-spacing: 0.04em; }
+.filter-button-howdy { font-family: var(--font-howdy); color: var(--howdy); text-transform: uppercase; letter-spacing: 0.04em; }
+.filter-button-farewell:hover { color: #e3d0ffff; }
+.filter-button-howdy:hover { color: #ffb3e2ff; }
 
 /* selected: solid fill, ink text */
 .filter-button.active,

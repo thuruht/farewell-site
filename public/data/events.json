@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 1,
     "timezone": "America/Chicago",
-    "last_published": "2026-12-14T18:45:38.053Z",
+    "last_published": "2026-12-14T21:12:02.058Z",
     "source": "exported-from-farwhy_uni-d1",
     "kind": "upcoming"
   },
@@ -31,16 +31,22 @@
     },
     {
       "id": "event_25062180-026e-4419-94d3-cfbcdb76610d",
-      "title": "Fri, Dec 18",
+      "title": "Field Creek (Last Show) / Our Last Memory / Find Fiona / Figure 8s / Hank",
       "date": "2026-12-18",
-      "time": "Doors at 7pm / Music at 8pm",
+      "time": "Doors 7pm / Tunes 8pm",
       "venue": "howdy",
       "imageUrl": "/img/flyers/1be8845d871e1c468068317e69604a182851ea2e39bd89e773d594778c33fe5f.jpg",
-      "description": null,
-      "suggestedPrice": null,
+      "description": "All proceeds go to OurSpot KC.",
+      "suggestedPrice": "$15 or PWYC",
       "ticketLink": null,
       "ageRestriction": "All ages",
-      "performers": [],
+      "performers": [
+        "Field Creek (Last Show)",
+        "Our Last Memory",
+        "Find Fiona",
+        "Figure 8s",
+        "Hank"
+      ],
       "tags": [],
       "status": "active",
       "is_featured": false,
