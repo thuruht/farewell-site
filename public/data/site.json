@@ -45,27 +45,31 @@
     "drinks": {
       "title": "Drinks",
       "venue": "farewell",
-      "updated_at": "2026-12-14T16:32:30.701367Z",
+      "updated_at": "2026-12-14T16:41:29.800607Z",
       "notes": "Selection rotates. Ask staff for current taps and specials.",
       "categories": [
         {
           "name": "Booze-Free",
           "items": [
             {
+              "name": "Cold Brew",
+              "price": "$6"
+            },
+            {
               "name": "Athletics",
-              "price": "$5"
+              "price": "$6"
             },
             {
               "name": "Coors Edge N/A",
-              "price": "$4"
-            },
-            {
-              "name": "Red Bull",
               "price": "$5"
             },
             {
+              "name": "Red Bull",
+              "price": "$6"
+            },
+            {
               "name": "AriZona Iced Tea",
-              "price": "$2.5"
+              "price": "$4"
             },
             {
               "name": "Yerba Mate",
@@ -73,27 +77,23 @@
             },
             {
               "name": "Waterloo",
-              "price": "$2"
+              "price": "$3"
             },
             {
               "name": "Coke",
-              "price": "$2"
+              "price": "$3"
             },
             {
               "name": "Diet Coke",
-              "price": "$2"
+              "price": "$3"
             },
             {
               "name": "Sprite",
-              "price": "$2"
+              "price": "$3"
             },
             {
               "name": "Ginger Ale",
-              "price": "$2"
-            },
-            {
-              "name": "Casamara",
-              "price": "$6"
+              "price": "$3"
             }
           ]
         },
@@ -102,23 +102,23 @@
           "items": [
             {
               "name": "Wheat",
-              "price": "$5"
-            },
-            {
-              "name": "Pale Ale",
-              "price": "$5"
-            },
-            {
-              "name": "Tank 7",
               "price": "$7"
             },
             {
+              "name": "Pale Ale",
+              "price": "$7"
+            },
+            {
+              "name": "Tank 7",
+              "price": "$8"
+            },
+            {
               "name": "Space Camper",
-              "price": "$5"
+              "price": "$7"
             },
             {
               "name": "Quirk",
-              "price": "$6"
+              "price": "$7"
             }
           ]
         },
@@ -152,11 +152,11 @@
             },
             {
               "name": "WELL SHOT",
-              "price": "$4"
+              "price": "$6"
             },
             {
               "name": "WELL MIX",
-              "price": "$5"
+              "price": "$7"
             }
           ]
         },
@@ -165,47 +165,43 @@
           "items": [
             {
               "name": "Modelo",
-              "price": "$5"
+              "price": "$6"
             },
             {
               "name": "Victoria",
-              "price": "$5"
+              "price": "$6"
             },
             {
               "name": "Guinness",
-              "price": "$6"
+              "price": "$8"
             },
             {
               "name": "Stella",
-              "price": "$5"
-            },
-            {
-              "name": "Blue Moon",
-              "price": "$6"
-            },
-            {
-              "name": "Founder's IPA",
-              "price": "$5"
-            },
-            {
-              "name": "Lagunita's IPA",
-              "price": "$5"
-            },
-            {
-              "name": "Sea Quench Sour",
-              "price": "$6"
-            },
-            {
-              "name": "Angry Orchard",
-              "price": "$5"
-            },
-            {
-              "name": "Blake's Ciders",
               "price": "$7"
             },
             {
-              "name": "Stiegl Radler",
+              "name": "Blue Moon",
+              "price": "$7"
+            },
+            {
+              "name": "Lagunita's IPA",
+              "price": "$7"
+            },
+            {
+              "name": "Sea Quench Sour",
               "price": "$8"
+            },
+            {
+              "name": "Angry Orchard",
+              "price": "$6"
+            },
+            {
+              "name": "Blake's Ciders",
+              "price": "$9"
+            },
+            {
+              "name": "Stiegl Radler",
+              "price": "$9"
             }
           ]
         },
@@ -214,56 +210,39 @@
           "items": [
             {
               "name": "Hamm's",
-              "price": "$3"
-            },
-            {
-              "name": "PBR",
-              "price": "$5"
-            },
-            {
-              "name": "Rolling Rock",
               "price": "$4"
             },
             {
+              "name": "PBR",
+              "price": "$7"
+            },
+            {
+              "name": "Rolling Rock",
+              "price": "$6"
+            },
+            {
               "name": "Miller Lite",
-              "price": "$5"
+              "price": "$7"
             },
             {
               "name": "Bud Light",
-              "price": "$6"
+              "price": "$7"
             },
             {
               "name": "Bud Heavy",
-              "price": "$6"
+              "price": "$7"
             },
             {
               "name": "Coors Banquet",
-              "price": "$5"
+              "price": "$7"
             },
             {
               "name": "Michelob",
-              "price": "$6"
-            },
-            {
-              "name": "Yeungling",
-              "price": "$5"
+              "price": "$7"
             },
             {
               "name": "Twisted Tea",
-              "price": "$5"
-            }
-          ]
-        },
-        {
-          "name": "Seasonal",
-          "items": [
-            {
-              "name": "TL Monk & Honey",
               "price": "$6"
-            },
-            {
-              "name": "Mother's Coffee Stout",
-              "price": "$5"
             }
           ]
         }
