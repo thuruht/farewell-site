@@ -8,7 +8,7 @@
 
 const DEFAULT_ENDPOINT = "/api/community";
 const MAX_NOTES = 30;
-const MAX_TEXT = 32;
+const MAX_TEXT = 60;
 const MAX_DRAWING_BYTES = 100 * 1024;
 const MAX_DRAWING_CHARS = Math.ceil((MAX_DRAWING_BYTES * 4) / 3) + 4;
 
@@ -80,7 +80,7 @@ function normalizeNote(note) {
   const id = String(note.id || makeId());
   return {
     id,
-    name: String(note.name || "anon").slice(0, 20),
+    name: String(note.name || "anon").slice(0, 24),
     text: String(note.text || "").slice(0, MAX_TEXT),
     color: safeColor(note.color),
     typeface: safeFace(note.typeface || note.style),
@@ -488,7 +488,7 @@ async function handleSubmit(event) {
   }
 
   const payload = {
-    name: nameInput.value.replace(/^@+/, "").replace(/\s+/g, "").slice(0, 20) || "anon",
+    name: nameInput.value.replace(/^@+/, "").replace(/\s+/g, "").slice(0, 24) || "anon",
     text,
     color: safeColor(new FormData(form).get("color")),
     typeface: safeFace(typefaceInput.value),

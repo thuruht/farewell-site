@@ -11,8 +11,8 @@ import { handleAdmin } from "./admin.js";
 const ROM_UPSTREAM = "https://pub-304d0da766344768a8baa89052ba773e.r2.dev/roms/";const ROM_PATH_RE = /^[a-zA-Z0-9][a-zA-Z0-9._/-]*\.(zip|jsdos|7z|iso)$/i;
 
 const WALL_LIMIT = 30;
-const MAX_TEXT = 32;
-const MAX_NAME = 20;
+const MAX_TEXT = 60;
+const MAX_NAME = 24;
 const MAX_DRAWING_BYTES = 100 * 1024;
 const MAX_BODY_CHARS = 400_000;
 const RATE_LIMIT = 6;
