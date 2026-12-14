@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 1,
     "timezone": "America/Chicago",
-    "last_published": "2026-12-14T16:55:59.621Z",
+    "last_published": "2026-12-14T17:00:16.160Z",
     "source": "exported-from-farwhy_uni-d1",
     "kind": "all"
   },
@@ -192,12 +192,12 @@
       "slack_ts": null
     },
     {
-      "id": "e4a06a29-7083-4895-80b8-e6138c1f5f33",
+      "id": "2b28ffe2-e958-4ca3-b653-033de135a0f6",
       "title": "Lord Humongous / Black Cudgel / Strzyyga",
       "date": "2025-06-24",
-      "time": "Doors 7pm / Music 8pm",
+      "time": "Doors 7 PM / Music 8 PM",
       "venue": "howdy",
-      "imageUrl": "https://g5.kcmo.xyz/temp-uploads/c1293d8b-fe76-47ea-8148-73ee10fcaa1d.png",
+      "imageUrl": "https://g5.kcmo.xyz/temp-uploads/40ff5d53-badc-4f61-b0a3-ce6e77e4ad2e.png",
       "description": "$15 (PWYC) / All Ages",
       "suggestedPrice": null,
       "ticketLink": null,
@@ -210,12 +210,12 @@
       "slack_ts": null
     },
     {
-      "id": "2b28ffe2-e958-4ca3-b653-033de135a0f6",
+      "id": "e4a06a29-7083-4895-80b8-e6138c1f5f33",
       "title": "Lord Humongous / Black Cudgel / Strzyyga",
       "date": "2025-06-24",
-      "time": "Doors 7 PM / Music 8 PM",
+      "time": "Doors 7pm / Music 8pm",
       "venue": "howdy",
-      "imageUrl": "https://g5.kcmo.xyz/temp-uploads/40ff5d53-badc-4f61-b0a3-ce6e77e4ad2e.png",
+      "imageUrl": "https://g5.kcmo.xyz/temp-uploads/c1293d8b-fe76-47ea-8148-73ee10fcaa1d.png",
       "description": "$15 (PWYC) / All Ages",
       "suggestedPrice": null,
       "ticketLink": null,
@@ -1074,7 +1074,7 @@
       "slack_ts": null
     },
     {
-      "id": "event_b03f8f21-5ebb-45b5-8ef9-a90265276c94",
+      "id": "event_0063b8f6-220e-41a3-a594-c35fbd258581",
       "title": "Stand-Up Comedy Open Microphone",
       "date": "2025-08-15",
       "time": "Sign-up starts 8pm / Jokes start 8:30pm",
@@ -1092,7 +1092,7 @@
       "slack_ts": null
     },
     {
-      "id": "event_0063b8f6-220e-41a3-a594-c35fbd258581",
+      "id": "event_b03f8f21-5ebb-45b5-8ef9-a90265276c94",
       "title": "Stand-Up Comedy Open Microphone",
       "date": "2025-08-15",
       "time": "Sign-up starts 8pm / Jokes start 8:30pm",
@@ -1362,24 +1362,6 @@
       "slack_ts": null
     },
     {
-      "id": "event_4ced2e5e-ddaa-4c15-a892-82a8ab74e463",
-      "title": "Kansas City Noise Fest V: Misery Fest",
-      "date": "2025-08-30",
-      "time": "Doors at 4pm / Noise at 4:30pm both days",
-      "venue": "farewell",
-      "imageUrl": "https://farewellcafe.com/images/flyers/event-1755590177502.jpg",
-      "description": "$25 one-day pass / $45 two-day pass / All ages in Howdy, no re-entry in Farewell if under 21",
-      "suggestedPrice": null,
-      "ticketLink": "https://www.eventbrite.com/e/1411086290079?aff=oddtdtcreator",
-      "ageRestriction": "No re-entry to Farewell if under 21",
-      "performers": [],
-      "tags": [],
-      "status": "active",
-      "is_featured": false,
-      "source": "manual",
-      "slack_ts": null
-    },
-    {
       "id": "event_a920e205-9f46-461a-8e98-705d96ee22e5",
       "title": "Kansas City Noise Fest V: Misery Fest",
       "date": "2025-08-30",
@@ -1398,16 +1380,16 @@
       "slack_ts": null
     },
     {
-      "id": "c29bc9c8-872b-432f-962e-be48fe9a2015",
+      "id": "event_4ced2e5e-ddaa-4c15-a892-82a8ab74e463",
       "title": "Kansas City Noise Fest V: Misery Fest",
-      "date": "2025-08-31",
-      "time": "Doors at 4pm / Noise at 4:30pm",
-      "venue": "howdy",
-      "imageUrl": "https://farewellcafe.com/images/flyers/event-1755590198628.jpg",
-      "description": "$25 per day in advance $30/dos -  $45 for a two-day pass - 21+ at Farewell sets, all ages at Howdy sets",
+      "date": "2025-08-30",
+      "time": "Doors at 4pm / Noise at 4:30pm both days",
+      "venue": "farewell",
+      "imageUrl": "https://farewellcafe.com/images/flyers/event-1755590177502.jpg",
+      "description": "$25 one-day pass / $45 two-day pass / All ages in Howdy, no re-entry in Farewell if under 21",
       "suggestedPrice": null,
       "ticketLink": "https://www.eventbrite.com/e/1411086290079?aff=oddtdtcreator",
-      "ageRestriction": "All ages",
+      "ageRestriction": "No re-entry to Farewell if under 21",
       "performers": [],
       "tags": [],
       "status": "active",
@@ -1426,6 +1408,24 @@
       "suggestedPrice": null,
       "ticketLink": "https://www.eventbrite.com/e/kansas-city-noise-fest-v-misery-fest-2-day-pass-tickets-1411086290079?aff=oddtdtcreator",
       "ageRestriction": "No re-entry to Farewell if under 21",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "manual",
+      "slack_ts": null
+    },
+    {
+      "id": "c29bc9c8-872b-432f-962e-be48fe9a2015",
+      "title": "Kansas City Noise Fest V: Misery Fest",
+      "date": "2025-08-31",
+      "time": "Doors at 4pm / Noise at 4:30pm",
+      "venue": "howdy",
+      "imageUrl": "https://farewellcafe.com/images/flyers/event-1755590198628.jpg",
+      "description": "$25 per day in advance $30/dos -  $45 for a two-day pass - 21+ at Farewell sets, all ages at Howdy sets",
+      "suggestedPrice": null,
+      "ticketLink": "https://www.eventbrite.com/e/1411086290079?aff=oddtdtcreator",
+      "ageRestriction": "All ages",
       "performers": [],
       "tags": [],
       "status": "active",
@@ -4834,12 +4834,12 @@
       "slack_ts": "1782436355.172419"
     },
     {
-      "id": "event_d77834df-1196-45bb-acde-738bd7402418",
+      "id": "event_09b812aa-aba1-48d4-a70b-b0ab03ffcd78",
       "title": "Starr 67 / Carrie Dairy & The Carrie Dairies / Ernie Miller / Chauffer",
       "date": "2026-07-19",
-      "time": "8pm",
+      "time": "3pm",
       "venue": "howdy",
-      "imageUrl": "https://farewellcafe.com/images/flyers/1783379511784-8bnol5o6.jpg",
+      "imageUrl": "https://farewellcafe.com/images/flyers/1783379524294-jgqcy1r3.jpg",
       "description": null,
       "suggestedPrice": "$10",
       "ticketLink": null,
@@ -4857,12 +4857,12 @@
       "slack_ts": "1783379510.245049"
     },
     {
-      "id": "event_09b812aa-aba1-48d4-a70b-b0ab03ffcd78",
+      "id": "event_d77834df-1196-45bb-acde-738bd7402418",
       "title": "Starr 67 / Carrie Dairy & The Carrie Dairies / Ernie Miller / Chauffer",
       "date": "2026-07-19",
-      "time": "3pm",
+      "time": "8pm",
       "venue": "howdy",
-      "imageUrl": "https://farewellcafe.com/images/flyers/1783379524294-jgqcy1r3.jpg",
+      "imageUrl": "https://farewellcafe.com/images/flyers/1783379511784-8bnol5o6.jpg",
       "description": null,
       "suggestedPrice": "$10",
       "ticketLink": null,
@@ -5111,28 +5111,6 @@
       "slack_ts": "1781649655.743099"
     },
     {
-      "id": "event_b2bd0539-5560-409d-a7bb-f73a7f9d2b12",
-      "title": "Angel Band / Smash & Grab / Dirt Feeder",
-      "date": "2026-07-28",
-      "time": "Doors at 7pm / Music at 8pm",
-      "venue": "farewell",
-      "imageUrl": "https://farewellcafe.com/images/flyers/1780268618474-tbzi8p3v.jpg",
-      "description": null,
-      "suggestedPrice": "$10",
-      "ticketLink": null,
-      "ageRestriction": "No re-entry to Farewell if under 21",
-      "performers": [
-        "Angel Band",
-        "Smash & Grab",
-        "Dirt Feeder"
-      ],
-      "tags": [],
-      "status": "active",
-      "is_featured": false,
-      "source": "manual",
-      "slack_ts": null
-    },
-    {
       "id": "event_0576c04b-de2c-4d50-9021-84a83a06c74a",
       "title": "Angel Band / Smash & Grab / Dirt Feeder",
       "date": "2026-07-28",
@@ -5153,6 +5131,28 @@
       "is_featured": false,
       "source": "flyer-eater",
       "slack_ts": "1783131721.547359"
+    },
+    {
+      "id": "event_b2bd0539-5560-409d-a7bb-f73a7f9d2b12",
+      "title": "Angel Band / Smash & Grab / Dirt Feeder",
+      "date": "2026-07-28",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "farewell",
+      "imageUrl": "https://farewellcafe.com/images/flyers/1780268618474-tbzi8p3v.jpg",
+      "description": null,
+      "suggestedPrice": "$10",
+      "ticketLink": null,
+      "ageRestriction": "No re-entry to Farewell if under 21",
+      "performers": [
+        "Angel Band",
+        "Smash & Grab",
+        "Dirt Feeder"
+      ],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "manual",
+      "slack_ts": null
     },
     {
       "id": "event_d434b0d4-dc27-4973-8af7-fa3743b3cf8a",
