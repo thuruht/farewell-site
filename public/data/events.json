@@ -2,9 +2,64 @@
   "meta": {
     "schema_version": 1,
     "timezone": "America/Chicago",
-    "last_published": "2026-12-09T22:09:42.518Z",
+    "last_published": "2026-12-14T16:15:16.489Z",
     "source": "exported-from-farwhy_uni-d1",
     "kind": "upcoming"
   },
-  "events": []
+  "events": [
+    {
+      "id": "event_d8eb32b8-9bb4-4ed8-b8b0-493023dd4d04",
+      "title": "TBA",
+      "date": "2026-12-18",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "farewell",
+      "imageUrl": "/img/flyers/049e301d2f75d542ec17b525831c9148c5942ddd8936b4d56e78f64dacc75df0.jpg",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "21+ unless with parent or legal guardian",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1794193114.615249"
+    },
+    {
+      "id": "event_42ea62a7-290e-41ba-bdc5-6ccba3fdb611",
+      "title": "TBA",
+      "date": "2027-02-05",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "farewell",
+      "imageUrl": "/img/flyers/c97662ee79bd524e4e5634e8ee9e1bb136eb137f3d484b72002df8f7075c5e7f.jpg",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "21+ unless with parent or legal guardian",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1794842560.951759"
+    },
+    {
+      "id": "event_b977d1e8-324a-4dac-9416-01c535c1fd0d",
+      "title": "TBA",
+      "date": "2027-02-13",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "farewell",
+      "imageUrl": "/img/flyers/cdc738c9362ac404f4206ddde5d5b7faacef0c96529dce268e8b0fe5130745d0.jpg",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "21+ unless with parent or legal guardian",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1794842534.550419"
+    }
+  ]
 }
