@@ -510,3 +510,15 @@ textarea { resize: vertical; min-height: 100px; }
   .venue-card .mascot { animation: none !important; }
   .flyer-card:hover { transform: none; }
 }
+
+/* list flyer thumbnails + broken-image tile fallback */
+.show-card.has-flyer { grid-template-columns: 104px 150px minmax(0, 1fr); }
+.show-flyer { display: block; padding: 1rem 0.75rem 1rem 0; background: none; border: 0; cursor: pointer; align-self: start; }
+.show-flyer img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 4px; border: 1px solid #f5f1e81f; background: #111114ff; }
+.show-flyer:hover img { border-color: var(--glow); box-shadow: 0 0 18px var(--glow-2); }
+.flyer-fallback { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; width: 100%; background: #131318ff; border: 1px solid #f5f1e81f; border-radius: 4px; color: #f5f1e8cc; font-family: "db", serif; font-size: 1.05rem; text-align: center; padding: 1rem; }
+@media (max-width: 520px) {
+  .show-card.has-flyer { grid-template-columns: 1fr; }
+  .show-flyer { padding: 0.75rem 0 0; }
+  .show-flyer img { aspect-ratio: 16 / 9; }
+}

@@ -388,6 +388,30 @@ function setupFlyerControls() {
     if (!card) return;
     openFlyer(card.getAttribute("data-flyer-src"), card.getAttribute("data-flyer-title"), card.getAttribute("data-flyer-caption"));
   });
+  const list = qs("events-list");
+  list?.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-flyer-src]");
+    if (!card) return;
+    openFlyer(card.getAttribute("data-flyer-src"), card.getAttribute("data-flyer-title"), card.getAttribute("data-flyer-caption"));
+  });
+  // Flyer images that no longer exist (old R2 archive) degrade to a date tile
+  // on the wall, or drop their thumbnail slot in the list.
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.fallbackDone) return;
+    const card = img.closest(".flyer-card, .show-flyer");
+    if (!card) return;
+    img.dataset.fallbackDone = "1";
+    if (card.classList.contains("show-flyer")) {
+      card.closest(".show-card")?.classList.remove("has-flyer");
+      card.remove();
+      return;
+    }
+    const span = document.createElement("span");
+    span.className = "flyer-fallback";
+    span.textContent = card.getAttribute("data-flyer-caption") || "";
+    img.replaceWith(span);
+  }, true);
   const viewer = qs("flyer-viewer");
   viewer?.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
   // Default to past when there are no upcoming flyers to show.
@@ -468,8 +492,12 @@ function renderEvents() {
       ? `<a class="tag" href="${escapeHtml(event.ticketLink)}" target="_blank" rel="noopener noreferrer">Tickets / info</a>`
       : "";
     const ics = buildIcsDataUrl(event);
+    const flyer = event.imageUrl
+      ? `<button type="button" class="show-flyer" data-flyer-src="${escapeHtml(event.imageUrl)}" data-flyer-title="${escapeHtml(title)}" data-flyer-caption="${escapeHtml([formatDate(event.date), venueLabel].filter(Boolean).join(" · "))}" aria-label="Open flyer: ${escapeHtml(title)}"><img src="${escapeHtml(event.imageUrl)}" alt="" loading="lazy" decoding="async" /></button>`
+      : "";
     return `
-      <article class="show-card">
+      <article class="show-card${event.imageUrl ? " has-flyer" : ""}">
+        ${flyer}
         <div class="show-date">
           <p class="show-date-main">${escapeHtml(formatDate(event.date))}</p>
           <p class="show-date-time">${escapeHtml(event.time || "")}</p>
@@ -535,51 +563,8 @@ function escapeIcs(value) {
     .replaceAll(/\r?\n/g, "\\n");
 }
 
-function renderMenu() {
-  const container = qs("menu-content");
-  if (!container || !state.site || !state.site.menus) return;
-  const menu = state.site.menus[state.menuTab];
-  if (!menu) {
-    container.innerHTML = `<p class="status error">Menu not available.</p>`;
-    return;
-  }
 
-  const notes = menu.notes ? `<p class="menu-note">${escapeHtml(menu.notes)}</p>` : "";
-  const cats = (menu.categories || []).map((cat) => {
-    const items = (cat.items || []).map((item) => {
-      const tags = (item.tags || []).map((t) => `<span class="menu-tag">${escapeHtml(t)}</span>`).join("");
-      return `
-        <div class="menu-item">
-          <div class="menu-item-row">
-            <span class="menu-item-name">${escapeHtml(item.name)}${tags}</span>
-            <span class="menu-item-price">${escapeHtml(item.price || "")}</span>
-          </div>
-          ${item.description ? `<div class="menu-item-desc">${escapeHtml(item.description)}</div>` : ""}
-        </div>`;
-    }).join("");
-    return `<section class="menu-cat" aria-label="${escapeHtml(cat.name)}"><h3>${escapeHtml(cat.name)}</h3>${items || '<p class="quiet small">No items listed.</p>'}</section>`;
-  }).join("");
 
-  container.innerHTML = `${notes}<div class="menu-grid">${cats}</div>`;
-  setStatus("menu-status", `${menu.title} menu · updated ${escapeHtml(menu.updated_at || "recently")}.`, "");
-}
-
-function setupMenuTabs() {
-  const tabs = Array.from(document.querySelectorAll("[data-menu-tab]"));
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      state.menuTab = tab.getAttribute("data-menu-tab") || "drinks";
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      const panel = qs("menu-panel");
-      if (panel) panel.setAttribute("aria-labelledby", tab.id);
-      renderMenu();
-    });
-  });
-}
 
 function renderMenuPopup() {
   const grid = qs("menu-popup-grid");
@@ -841,7 +826,6 @@ function hydrateSiteMeta() {
 
 async function init() {
   loadPrefs();
-  setupMenuTabs();
   setupMenuPopup();
   setupAbout();
   setupCalendar();
@@ -871,7 +855,8 @@ async function init() {
   hydrateSiteMeta();
   renderEvents();
   renderFlyerWall();
-  renderMenu();
+  renderMenuPopup();
+  if (location.hash === "#menu") document.getElementById("menu-open")?.click();
   renderCalendar();
 }
 
