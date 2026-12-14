@@ -36,6 +36,7 @@ const state = {
   rotateViews: true,
   rotateTimer: null,
   flyerTime: "upcoming",
+  flyerTimeChosen: false,
   notes: {
     paused: false,
     speed: "slow",
@@ -350,6 +351,18 @@ function getFlyerItems() {
 function renderFlyerWall() {
   const wall = qs("flyer-wall");
   if (!wall) return;
+  if (!state.flyerTimeChosen) {
+    const hasUpcomingFlyers = state.events.some((e) => e.imageUrl && e.status !== "cancelled");
+    const wanted = hasUpcomingFlyers ? "upcoming" : "past";
+    if (wanted !== state.flyerTime) {
+      state.flyerTime = wanted;
+      document.querySelectorAll("[data-flyer-time]").forEach((btn) => {
+        const active = btn.getAttribute("data-flyer-time") === wanted;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+  }
   const items = getFlyerItems();
   if (!items.length) {
     wall.innerHTML = `<p class="flyer-empty">No flyers for this filter yet.</p>`;
@@ -380,6 +393,7 @@ function setupFlyerControls() {
   }
   timeBtns.forEach((btn) => btn.addEventListener("click", () => {
     state.flyerTime = btn.getAttribute("data-flyer-time") || "upcoming";
+    state.flyerTimeChosen = true;
     sync(); renderFlyerWall();
   }));
   const wall = qs("flyer-wall");
@@ -414,9 +428,6 @@ function setupFlyerControls() {
   }, true);
   const viewer = qs("flyer-viewer");
   viewer?.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
-  // Default to past when there are no upcoming flyers to show.
-  const hasUpcoming = state.events.some((e) => e.imageUrl && e.status !== "cancelled");
-  state.flyerTime = hasUpcoming ? "upcoming" : "past";
   sync();
 }
 
