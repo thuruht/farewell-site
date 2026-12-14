@@ -78,25 +78,24 @@ function isLocalHost(hostname) {
 
 async function requireAccess(request, env, url) {
   const devEmail = env.ADMIN_DEV_EMAIL;
-  const host = String(request.headers.get("host") || url.hostname).replace(/:\d+$/, "");
   const hasEdge = Boolean(request.headers.get("cf-ray"));
-  if (devEmail && (!hasEdge || isLocalHost(host))) {
+  if (devEmail && env.ENVIRONMENT === "development" && !hasEdge && isLocalHost(url.hostname)) {
     return { ok: true, email: devEmail };
   }
 
-  if (!env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) {
+  if (!env.ACCESS_TEAM_DOMAIN || (!env.ACCESS_AUD && !env.ACCESS_AUD_ADMIN && !env.ACCESS_AUD_TEST)) {
     return { ok: false, status: 503, error: "Admin auth is not configured" };
   }
 
   const token = request.headers.get("cf-access-jwt-assertion");
   if (!token) return { ok: false, status: 401, error: "Cloudflare Access required" };
 
-  const claims = await verifyAccessJwt(token, env);
+  const claims = await verifyAccessJwt(token, env, url);
   if (!claims.ok) return { ok: false, status: 401, error: claims.error };
   return { ok: true, email: claims.email };
 }
 
-async function verifyAccessJwt(token, env) {
+async function verifyAccessJwt(token, env, url) {
   const parts = token.split(".");
   if (parts.length !== 3) return { ok: false, error: "Malformed Access token" };
 
@@ -120,7 +119,16 @@ async function verifyAccessJwt(token, env) {
   } catch {
     return { ok: false, error: "Access keys unavailable" };
   }
-  const jwk = keys.find((key) => key.kid === header.kid);
+  let jwk = keys.find((key) => key.kid === header.kid);
+  if (!jwk) {
+    certCache.expires = 0;
+    try {
+      keys = await getAccessKeys(team);
+    } catch {
+      return { ok: false, error: "Access keys unavailable" };
+    }
+    jwk = keys.find((key) => key.kid === header.kid);
+  }
   if (!jwk) return { ok: false, error: "Unknown Access key" };
 
   let key;
@@ -136,16 +144,21 @@ async function verifyAccessJwt(token, env) {
     return { ok: false, error: "Bad Access key" };
   }
 
-  const signature = b64urlBytes(parts[2]);
-  const data = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
-  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, signature, data);
+  let valid = false;
+  try {
+    const signature = b64urlBytes(parts[2]);
+    const data = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+    valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, signature, data);
+  } catch {
+    return { ok: false, error: "Bad Access signature" };
+  }
   if (!valid) return { ok: false, error: "Bad Access signature" };
 
   const now = Math.floor(Date.now() / 1000);
-  if (typeof payload.exp === "number" && payload.exp <= now) {
+  if (typeof payload.exp !== "number" || !Number.isFinite(payload.exp) || payload.exp <= now) {
     return { ok: false, error: "Access token expired" };
   }
-  if (typeof payload.nbf === "number" && payload.nbf > now + 60) {
+  if (payload.nbf !== undefined && (typeof payload.nbf !== "number" || payload.nbf > now + 60)) {
     return { ok: false, error: "Access token not active" };
   }
 
@@ -155,10 +168,15 @@ async function verifyAccessJwt(token, env) {
   }
 
   const audience = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
-  const allowed = String(env.ACCESS_AUD || "")
+  const allAllowed = String(env.ACCESS_AUD || "")
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean);
+  // Each admin host accepts only its own app's audience (fallback: combined list).
+  const hostAud =
+    url.hostname === "admin.farewellcafe.com" ? env.ACCESS_AUD_ADMIN :
+    url.hostname === "test.farewellcafe.com" ? env.ACCESS_AUD_TEST : "";
+  const allowed = hostAud ? [hostAud] : allAllowed;
   if (!audience.some((aud) => allowed.includes(aud))) {
     return { ok: false, error: "Access audience mismatch" };
   }
@@ -241,8 +259,9 @@ async function listEvents(request, env, url) {
   }
 
   if (q) {
-    where.push("(title LIKE ? OR performers LIKE ? OR description LIKE ?)");
-    const like = `%${q}%`;
+    where.push("(title LIKE ? ESCAPE '\\' OR performers LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\')");
+    const esc = q.replaceAll("\\", "\\\\").replaceAll("%", "\\%").replaceAll("_", "\\_");
+    const like = `%${esc}%`;
     params.push(like, like, like);
   }
 
@@ -358,6 +377,13 @@ async function getEvent(env, id) {
 function validateEvent(event) {
   if (!event.title) return "Title is required";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date)) return "Date must be YYYY-MM-DD";
+  {
+    const [yy, mm, dd] = event.date.split("-").map(Number);
+    const dt = new Date(Date.UTC(yy, mm - 1, dd));
+    if (dt.getUTCFullYear() !== yy || dt.getUTCMonth() !== mm - 1 || dt.getUTCDate() !== dd) {
+      return "Date must be a real calendar date";
+    }
+  }
   if (!VENUES.has(event.venue)) return "Venue must be farewell or howdy";
   if (!EVENT_STATUS.has(event.status)) return "Unknown event status";
   return "";
@@ -557,6 +583,8 @@ async function listCalendars(env) {
 
 async function upsertCalendar(request, env, month, scope) {
   if (!/^\d{4}-\d{2}$/.test(month)) return json({ error: "Month must be YYYY-MM" }, 400);
+  const monthNum = Number(month.slice(5, 7));
+  if (monthNum < 1 || monthNum > 12) return json({ error: "Month must be 01-12" }, 400);
   if (!SCOPES.has(scope)) return json({ error: "Scope must be all, farewell, or howdy" }, 400);
 
   const body = await readJson(request);
@@ -590,6 +618,12 @@ async function deleteCalendar(env, month, scope) {
 /* helpers */
 
 async function readJson(request) {
+  const ct = request.headers.get("content-type") || "";
+  if (!ct.toLowerCase().includes("application/json")) {
+    return { ok: false, status: 415, error: "Expected application/json" };
+  }
+  const declared = Number(request.headers.get("content-length") || 0);
+  if (declared > MAX_BODY) return { ok: false, status: 413, error: "Body too large" };
   const raw = await request.text();
   if (raw.length > MAX_BODY) return { ok: false, status: 413, error: "Body too large" };
   try {
@@ -605,11 +639,13 @@ async function readJson(request) {
 
 function clean(value, max) {
   if (value == null) return "";
-  return String(value)
+  return [...String(value)
     .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\p{Cf}/gu, "")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, max);
+    .trim()]
+    .slice(0, max)
+    .join("");
 }
 
 function pick(input, key, fallback, transform, max) {
@@ -620,7 +656,7 @@ function pick(input, key, fallback, transform, max) {
 function safePath(value) {
   const path = clean(value, 300);
   if (!path) return "";
-  if (!path.startsWith("/") || path.startsWith("//") || path.includes("..")) return "";
+  if (!path.startsWith("/") || path.startsWith("//") || path.includes("..") || path.includes("\u005c") || /[\s"'<>]/.test(path) || /%2f|%5c|%00/i.test(path)) return "";
   return path;
 }
 
@@ -636,7 +672,7 @@ function safeUrl(value) {
 }
 
 function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
+  return Math.floor(Math.min(max, Math.max(min, value)));
 }
 
 function methodNotAllowed(allow) {

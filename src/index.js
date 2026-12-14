@@ -30,8 +30,14 @@ export default {
 
     // Admin is only protected (Access JWT) on its canonical hosts; bounce the
     // apex/www copies to admin.farewellcafe.com instead of half-loading there.
+    const isLocalDevHost =
+      url.hostname === "localhost" ||
+      url.hostname === "127.0.0.1" ||
+      url.hostname.endsWith(".localhost") ||
+      url.hostname.endsWith(".workers.dev");
     if (
-      url.pathname.startsWith("/admin") &&
+      (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) &&
+      !isLocalDevHost &&
       url.hostname !== "admin.farewellcafe.com" &&
       url.hostname !== "test.farewellcafe.com"
     ) {
@@ -50,7 +56,7 @@ export default {
       return handleAdmin(request, env, url);
     }
 
-    if (url.pathname === "/api/community") {
+    if (url.pathname === "/api/community" || url.pathname === "/api/community/") {
       if (request.method === "GET") return listNotes(request, env);
       if (request.method === "POST") return createNote(request, env);
       return json({ error: "Method not allowed" }, 405, { allow: "GET, POST" });
@@ -97,17 +103,25 @@ async function proxyRom(request, relPath) {
     return json({ error: "Upstream ROM unavailable" }, 502);
   }
 
-  if (!upstream.ok && upstream.status !== 206) {
+  if (!upstream.ok && upstream.status !== 206 && upstream.status !== 416) {
     return json({ error: "ROM not found" }, upstream.status === 404 ? 404 : 502);
   }
 
   const headers = new Headers();
-  for (const name of ["content-type", "content-length", "content-range", "accept-ranges", "etag"]) {
+  for (const name of ["content-length", "content-range", "accept-ranges", "etag"]) {
     const val = upstream.headers.get(name);
     if (val) headers.set(name, val);
   }
+  const ext = decoded.split(".").pop().toLowerCase();
+  headers.set(
+    "content-type",
+    ext === "zip" || ext === "jsdos" ? "application/zip"
+      : ext === "7z" ? "application/x-7z-compressed"
+      : ext === "iso" ? "application/x-iso9660-image"
+      : "application/octet-stream"
+  );
+  headers.set("x-content-type-options", "nosniff");
   headers.set("cache-control", "public, max-age=86400");
-  headers.set("access-control-allow-origin", "*");
 
   return new Response(request.method === "HEAD" ? null : upstream.body, {
     status: upstream.status,
@@ -137,6 +151,9 @@ async function createNote(request, env) {
   const type = request.headers.get("content-type") || "";
   if (!type.includes("application/json")) return json({ error: "Expected JSON" }, 415);
 
+  const declaredLen = Number(request.headers.get("content-length") || 0);
+  if (declaredLen > MAX_BODY_CHARS) return json({ error: "Note too large" }, 413);
+
   const raw = await request.text();
   if (raw.length > MAX_BODY_CHARS) return json({ error: "Note too large" }, 413);
 
@@ -155,14 +172,8 @@ async function createNote(request, env) {
   const color = COLORS.has(input.color) ? input.color : "#cda8ffff";
   const typeface = FACES.has(input.typeface) ? input.typeface : "dirk";
 
-  let drawing = null;
-  if (input.drawing != null && input.drawing !== "") {
-    const checked = checkDrawing(input.drawing);
-    if (!checked.ok) return json({ error: "Drawing rejected", reason: checked.reason }, 400);
-    drawing = checked.value;
-  }
-
-  if (!text && !drawing) return json({ error: "Nothing to post" }, 400);
+  const hasDrawing = input.drawing != null && input.drawing !== "";
+  if (!text && !hasDrawing) return json({ error: "Nothing to post" }, 400);
 
   const ipHash = await hashIp(ip, env.IP_SALT);
   const since = new Date(Date.now() - RATE_WINDOW_MS).toISOString();
@@ -176,6 +187,13 @@ async function createNote(request, env) {
     return json({ error: "Slow down", reason: "rate_limited" }, 429, { "retry-after": "600" });
   }
 
+  let drawing = null;
+  if (hasDrawing) {
+    const checked = checkDrawing(input.drawing);
+    if (!checked.ok) return json({ error: "Drawing rejected", reason: checked.reason }, 400);
+    drawing = checked.value;
+  }
+
   const note = {
     id: crypto.randomUUID(),
     name,
@@ -186,12 +204,17 @@ async function createNote(request, env) {
     created_at: new Date().toISOString()
   };
 
-  await env.DB.prepare(
+  const inserted = await env.DB.prepare(
     `INSERT INTO community_notes (id, name, body, color, typeface, drawing, status, ip_hash, created_at)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'visible', ?7, ?8)`
+     SELECT ?1, ?2, ?3, ?4, ?5, ?6, 'visible', ?7, ?8
+     WHERE (SELECT COUNT(*) FROM community_notes WHERE ip_hash = ?7 AND created_at > ?9) < ?10`
   )
-    .bind(note.id, note.name, note.body, note.color, note.typeface, note.drawing, ipHash, note.created_at)
+    .bind(note.id, note.name, note.body, note.color, note.typeface, note.drawing, ipHash, note.created_at, since, RATE_LIMIT)
     .run();
+
+  if (!inserted.meta?.changes) {
+    return json({ error: "Slow down", reason: "rate_limited" }, 429, { "retry-after": "600" });
+  }
 
   return json({ note: toNote(note) }, 201);
 }
@@ -227,6 +250,38 @@ function checkDrawing(value) {
 
   if (declared === "png" && !isPng) return { ok: false, reason: "not_png" };
   if (declared === "webp" && !isWebp) return { ok: false, reason: "not_webp" };
+
+  // Dimension caps (decompression-bomb guard).
+  let width = 0;
+  let height = 0;
+  if (isPng) {
+    if (bytes.length < 24) return { ok: false, reason: "bad_png" };
+    width = (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19];
+    height = (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23];
+  } else if (isWebp) {
+    const chunk = String.fromCharCode(...bytes.slice(12, 16));
+    if (chunk === "VP8X") {
+      if (bytes.length < 30) return { ok: false, reason: "bad_webp" };
+      width = 1 + (bytes[24] | (bytes[25] << 8) | (bytes[26] << 16));
+      height = 1 + (bytes[27] | (bytes[28] << 8) | (bytes[29] << 16));
+    } else if (chunk === "VP8L") {
+      if (bytes.length < 25) return { ok: false, reason: "bad_webp" };
+      const bits = bytes[21] | (bytes[22] << 8) | (bytes[23] << 16) | (bytes[24] << 24);
+      width = (bits & 0x3fff) + 1;
+      height = ((bits >> 14) & 0x3fff) + 1;
+    } else if (chunk === "VP8 ") {
+      if (bytes.length < 30 || bytes[23] !== 0x9d || bytes[24] !== 0x01 || bytes[25] !== 0x2a) {
+        return { ok: false, reason: "bad_webp" };
+      }
+      width = (bytes[26] | (bytes[27] << 8)) & 0x3fff;
+      height = (bytes[28] | (bytes[29] << 8)) & 0x3fff;
+    } else {
+      return { ok: false, reason: "bad_webp" };
+    }
+  }
+  if (!width || !height || width > 4096 || height > 4096 || width * height > 16777216) {
+    return { ok: false, reason: "bad_dimensions" };
+  }
 
   return { ok: true, value };
 }
@@ -264,6 +319,7 @@ function json(body, status = 200, headers = {}) {
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
       ...headers
     }
   });

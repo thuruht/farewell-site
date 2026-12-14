@@ -16,7 +16,9 @@
   ],
   "vars": {
     "ACCESS_TEAM_DOMAIN": "distwer.cloudflareaccess.com",
-    "ACCESS_AUD": "639a68cdd160e40766a72fb575d3014fef1b67a6b8ea1bad5782a1bd63ce6ac1,1eac5a260c7892cf179628d84e1d15cdf8dadad4a9ae39fbec1fd503166f5bec"
+    "ACCESS_AUD": "639a68cdd160e40766a72fb575d3014fef1b67a6b8ea1bad5782a1bd63ce6ac1,1eac5a260c7892cf179628d84e1d15cdf8dadad4a9ae39fbec1fd503166f5bec",
+    "ACCESS_AUD_ADMIN": "639a68cdd160e40766a72fb575d3014fef1b67a6b8ea1bad5782a1bd63ce6ac1",
+    "ACCESS_AUD_TEST": "1eac5a260c7892cf179628d84e1d15cdf8dadad4a9ae39fbec1fd503166f5bec"
   },
   "routes": [
     {
