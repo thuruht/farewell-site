@@ -581,6 +581,88 @@ function setupMenuTabs() {
   });
 }
 
+function renderMenuPopup() {
+  const grid = qs("menu-popup-grid");
+  if (!grid || !state.site || !state.site.menus) return;
+  const drinks = state.site.menus.drinks || { categories: [] };
+  const food = state.site.menus.food || { categories: [] };
+  const byName = new Map((drinks.categories || []).map((c) => [c.name, c]));
+  const order = ["Cocktails", "Domestics", "Boulevard", "Craft/Import", "Booze-Free", "Seasonal"];
+  const itemHtml = (item) => `
+          <div class="menu-item">
+            <div class="menu-item-row"><span class="menu-item-name">${escapeHtml(item.name)}</span><span class="menu-item-price">${escapeHtml(item.price || "")}</span></div>
+            ${item.description ? `<div class="menu-item-desc">${escapeHtml(item.description)}</div>` : ""}
+          </div>`;
+  const catHtml = (cat, banner) => {
+    const items = (cat.items || []).map((item, i) => {
+      let html = itemHtml(item);
+      if (banner === "/img/menu/ctails.png" && i === 1) {
+        html += `<div class="cowboy"><img src="/img/menu/ohel.png" alt="" loading="lazy" /></div>`;
+      }
+      return html;
+    }).join("");
+    const head = banner
+      ? `<div class="menu-banner"><img src="${banner}" alt="" loading="lazy" /></div>`
+      : `<h3 class="menu-cat-title">${escapeHtml(cat.name)}</h3>`;
+    return `<section class="menu-cat" aria-label="${escapeHtml(cat.name)}">${head}${items}</section>`;
+  };
+  const sections = [];
+  const seen = new Set();
+  for (const name of order) {
+    if (name === "Boulevard") {
+      const b = byName.get("Boulevard");
+      const s = byName.get("Seasonal");
+      if (b && s) {
+        sections.push(catHtml({ name: "Boulevard & Seasonal", items: [...(b.items || []), ...(s.items || [])] }, null));
+        seen.add("Boulevard");
+        seen.add("Seasonal");
+        continue;
+      }
+    }
+    if (byName.has(name)) {
+      const banner = name === "Cocktails" ? "/img/menu/ctails.png" : name === "Domestics" ? "/img/menu/beerse.png" : null;
+      sections.push(catHtml(byName.get(name), banner));
+      seen.add(name);
+    }
+  }
+  for (const c of drinks.categories || []) {
+    if (!seen.has(c.name)) sections.push(catHtml(c, null));
+  }
+  for (const c of food.categories || []) sections.push(catHtml(c, null));
+  grid.innerHTML = sections.join("") + `<div class="menu-popup-footer"><img src="/img/menu/beerd.png" alt="" loading="lazy" /><span>Want a specific liquor? Look at the wall.</span><img src="/img/menu/beere.png" alt="" loading="lazy" /></div>`;
+}
+
+function setupMenuPopup() {
+  const openBtn = qs("menu-open");
+  const panel = qs("menu-popup-panel");
+  const overlay = qs("menu-overlay");
+  const closeBtn = qs("menu-close");
+  if (!panel || !overlay) return;
+  const open = () => {
+    renderMenuPopup();
+    overlay.classList.add("open");
+    panel.classList.add("open");
+    panel.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (closeBtn) closeBtn.focus();
+  };
+  const close = () => {
+    overlay.classList.remove("open");
+    panel.classList.remove("open");
+    panel.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+  if (openBtn) openBtn.addEventListener("click", open);
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  overlay.addEventListener("click", close);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && panel.classList.contains("open")) close();
+  });
+  document.querySelectorAll('a[href="#menu"]').forEach((a) => {
+    a.addEventListener("click", (e) => { e.preventDefault(); open(); });
+  });
+}
+
 function readLocalNotes() {
   try {
     const raw = localStorage.getItem(LOCAL_NOTES_KEY);
@@ -760,6 +842,7 @@ function hydrateSiteMeta() {
 async function init() {
   loadPrefs();
   setupMenuTabs();
+  setupMenuPopup();
   setupAbout();
   setupCalendar();
   setupVenueSwitch();
