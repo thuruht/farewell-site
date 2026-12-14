@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <title>Admin — Farewell / Howdy</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script src="/admin/admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <a class="skip-link" href="#admin-main">Skip to admin</a>
+
+    <header class="admin-header">
+      <div class="admin-shell admin-header-row">
+        <div class="admin-brand">
+          <a class="admin-mark" href="#overview">
+            <span class="admin-mark-farewell">farewell</span>
+            <span class="admin-mark-sep">/</span>
+            <span class="admin-mark-howdy">howdy</span>
+          </a>
+          <span class="admin-badge" id="session-badge">checking access…</span>
+        </div>
+
+        <nav class="admin-nav" aria-label="Admin sections">
+          <button type="button" class="admin-nav-btn" data-view="overview" aria-current="page">Overview</button>
+          <button type="button" class="admin-nav-btn" data-view="events">Events</button>
+          <button type="button" class="admin-nav-btn" data-view="menus">Menus</button>
+          <button type="button" class="admin-nav-btn" data-view="calendar">Calendar</button>
+          <button type="button" class="admin-nav-btn" data-view="community">Community</button>
+        </nav>
+
+        <div class="admin-session">
+          <span class="admin-session-email" id="session-email">—</span>
+          <a class="admin-logout" href="/cdn-cgi/access/logout">Sign out</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="admin-main" class="admin-shell admin-main">
+      <div class="admin-alert" id="admin-alert" role="status" hidden></div>
+
+      <section class="admin-panel" data-panel="overview" aria-labelledby="overview-title">
+        <div class="admin-panel-head">
+          <div>
+            <p class="admin-eyebrow">Dashboard</p>
+            <h1 class="admin-h1" id="overview-title">Everything in one place</h1>
+            <p class="admin-lede">Editorial data lives in D1. Public pages read the static site plus the live community API.</p>
+          </div>
+          <button type="button" class="admin-btn admin-btn-ghost" data-refresh="overview">Refresh</button>
+        </div>
+
+        <div class="admin-stats" id="overview-stats">
+          <div class="admin-stat"><span class="admin-stat-label">Upcoming events</span><strong class="admin-stat-value">—</strong></div>
+          <div class="admin-stat"><span class="admin-stat-label">Past events</span><strong class="admin-stat-value">—</strong></div>
+          <div class="admin-stat"><span class="admin-stat-label">Visible notes</span><strong class="admin-stat-value">—</strong></div>
+          <div class="admin-stat"><span class="admin-stat-label">Hidden notes</span><strong class="admin-stat-value">—</strong></div>
+          <div class="admin-stat"><span class="admin-stat-label">Menu items</span><strong class="admin-stat-value">—</strong></div>
+          <div class="admin-stat"><span class="admin-stat-label">Calendars</span><strong class="admin-stat-value">—</strong></div>
+        </div>
+
+        <div class="admin-split">
+          <div class="admin-card">
+            <h2 class="admin-h2">Jump back in</h2>
+            <div class="admin-quick">
+              <button type="button" class="admin-quick-btn" data-view="events"><span>Events</span><small>Add, edit, cancel shows</small></button>
+              <button type="button" class="admin-quick-btn" data-view="menus"><span>Menus</span><small>Drinks and food for both rooms</small></button>
+              <button type="button" class="admin-quick-btn" data-view="calendar"><span>Calendar</span><small>Point a month at its image</small></button>
+              <button type="button" class="admin-quick-btn" data-view="community"><span>Community</span><small>Hide or remove notes</small></button>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h2 class="admin-h2">Last publish</h2>
+            <div id="overview-publish" class="admin-muted">No publish recorded yet.</div>
+            <p class="admin-note">Publishing the KV snapshot is still a separate step. Edits here are live in D1 immediately.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel" data-panel="events" aria-labelledby="events-title" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <p class="admin-eyebrow">Editorial</p>
+            <h1 class="admin-h1" id="events-title">Events</h1>
+            <p class="admin-lede">One row per show. Dates are stored as YYYY-MM-DD.</p>
+          </div>
+          <button type="button" class="admin-btn admin-btn-primary" data-new-event>New event</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <label class="admin-field admin-field-inline">
+            <span>When</span>
+            <select id="events-scope">
+              <option value="all">All</option>
+              <option value="upcoming" selected>Upcoming</option>
+              <option value="past">Past</option>
+            </select>
+          </label>
+          <label class="admin-field admin-field-inline">
+            <span>Venue</span>
+            <select id="events-venue">
+              <option value="">Both</option>
+              <option value="farewell">Farewell</option>
+              <option value="howdy">Howdy</option>
+            </select>
+          </label>
+          <label class="admin-field admin-field-inline admin-field-grow">
+            <span>Search</span>
+            <input id="events-search" type="search" placeholder="Title, performers, description" autocomplete="off" />
+          </label>
+          <button type="button" class="admin-btn admin-btn-ghost" data-refresh="events">Refresh</button>
+        </div>
+
+        <div id="events-list" class="admin-table-wrap" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-panel" data-panel="menus" aria-labelledby="menus-title" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <p class="admin-eyebrow">Editorial</p>
+            <h1 class="admin-h1" id="menus-title">Menus</h1>
+            <p class="admin-lede">Pick a room and a menu, then edit items in place.</p>
+          </div>
+          <button type="button" class="admin-btn admin-btn-primary" data-new-menu-item>Add item</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="admin-segment" id="menu-venue" role="group" aria-label="Venue">
+            <button type="button" class="admin-segment-btn" data-menu-venue="farewell" aria-pressed="true">Farewell</button>
+            <button type="button" class="admin-segment-btn" data-menu-venue="howdy" aria-pressed="false">Howdy</button>
+          </div>
+          <div class="admin-segment" id="menu-kind" role="group" aria-label="Menu">
+            <button type="button" class="admin-segment-btn" data-menu-kind="drinks" aria-pressed="true">Drinks</button>
+            <button type="button" class="admin-segment-btn" data-menu-kind="food" aria-pressed="false">Food</button>
+          </div>
+          <button type="button" class="admin-btn admin-btn-ghost" data-refresh="menus">Refresh</button>
+        </div>
+
+        <div id="menus-list" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-panel" data-panel="calendar" aria-labelledby="calendar-title" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <p class="admin-eyebrow">Editorial</p>
+            <h1 class="admin-h1" id="calendar-title">Calendar</h1>
+            <p class="admin-lede">Each month points at a calendar image already in the static site.</p>
+          </div>
+          <button type="button" class="admin-btn admin-btn-primary" data-new-calendar>Add month</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <button type="button" class="admin-btn admin-btn-ghost" data-refresh="calendar">Refresh</button>
+        </div>
+
+        <div id="calendar-list" class="admin-card-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-panel" data-panel="community" aria-labelledby="community-title" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <p class="admin-eyebrow">Moderation</p>
+            <h1 class="admin-h1" id="community-title">Community wall</h1>
+            <p class="admin-lede">Hiding a note removes it from the public wall without deleting it.</p>
+          </div>
+          <button type="button" class="admin-btn admin-btn-ghost" data-refresh="community">Refresh</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <label class="admin-field admin-field-inline">
+            <span>Show</span>
+            <select id="community-status">
+              <option value="all" selected>Everything</option>
+              <option value="visible">Visible</option>
+              <option value="hidden">Hidden</option>
+            </select>
+          </label>
+          <span class="admin-muted" id="community-count"></span>
+        </div>
+
+        <div id="community-list" class="admin-card-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <dialog class="admin-dialog" id="event-dialog" aria-labelledby="event-dialog-title">
+      <form id="event-form" class="admin-form" novalidate>
+        <header class="admin-dialog-head">
+          <h2 class="admin-h2" id="event-dialog-title">New event</h2>
+          <button type="button" class="admin-icon-btn" data-close-dialog aria-label="Close">×</button>
+        </header>
+
+        <input type="hidden" name="id" />
+
+        <div class="admin-form-grid">
+          <label class="admin-field admin-span-2">
+            <span>Title</span>
+            <input name="title" required maxlength="180" autocomplete="off" />
+          </label>
+
+          <label class="admin-field">
+            <span>Date</span>
+            <input name="date" type="date" required />
+          </label>
+
+          <label class="admin-field">
+            <span>Venue</span>
+            <select name="venue" required>
+              <option value="farewell">Farewell</option>
+              <option value="howdy">Howdy</option>
+            </select>
+          </label>
+
+          <label class="admin-field">
+            <span>Doors / time</span>
+            <input name="event_time" maxlength="80" placeholder="Doors at 7pm / Music at 8pm" autocomplete="off" />
+          </label>
+
+          <label class="admin-field">
+            <span>Price</span>
+            <input name="price" maxlength="30" placeholder="$10" autocomplete="off" />
+          </label>
+
+          <label class="admin-field admin-span-2">
+            <span>Performers</span>
+            <input name="performers" maxlength="300" placeholder="Comma-separated names" autocomplete="off" />
+          </label>
+
+          <label class="admin-field">
+            <span>Status</span>
+            <select name="status">
+              <option value="active">Active</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="postponed">Postponed</option>
+            </select>
+          </label>
+
+          <label class="admin-field">
+            <span>Age restriction</span>
+            <input name="age_restriction" maxlength="80" placeholder="All ages" autocomplete="off" />
+          </label>
+
+          <label class="admin-field admin-span-2">
+            <span>Flyer image path</span>
+            <input name="flyer_image_url" maxlength="300" placeholder="/img/flyers/show.webp" autocomplete="off" />
+          </label>
+
+          <label class="admin-field admin-span-2">
+            <span>Ticket URL</span>
+            <input name="ticket_url" type="url" maxlength="500" placeholder="https://…" autocomplete="off" />
+          </label>
+
+          <label class="admin-field admin-span-2">
+            <span>Description</span>
+            <textarea name="description" rows="3" maxlength="2000"></textarea>
+          </label>
+
+          <label class="admin-field admin-span-2">
+            <span>Tags</span>
+            <input name="tags" maxlength="200" placeholder="punk, benefit, all ages" autocomplete="off" />
+          </label>
+
+          <label class="admin-check admin-span-2">
+            <input name="is_featured" type="checkbox" />
+            <span>Feature this show</span>
+          </label>
+        </div>
+
+        <footer class="admin-dialog-foot">
+          <button type="button" class="admin-btn admin-btn-ghost" data-close-dialog>Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Save event</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="admin-dialog" id="menu-item-dialog" aria-labelledby="menu-item-dialog-title">
+      <form id="menu-item-form" class="admin-form" novalidate>
+        <header class="admin-dialog-head">
+          <h2 class="admin-h2" id="menu-item-dialog-title">Add menu item</h2>
+          <button type="button" class="admin-icon-btn" data-close-dialog aria-label="Close">×</button>
+        </header>
+
+        <input type="hidden" name="id" />
+        <input type="hidden" name="menu_id" />
+
+        <div class="admin-form-grid">
+          <label class="admin-field admin-span-2">
+            <span>Name</span>
+            <input name="name" required maxlength="120" autocomplete="off" />
+          </label>
+
+          <label class="admin-field">
+            <span>Category</span>
+            <input name="category" maxlength="80" placeholder="Cocktails" autocomplete="off" />
+          </label>
+
+          <label class="admin-field">
+            <span>Price</span>
+            <input name="price" maxlength="30" placeholder="$12" autocomplete="off" />
+          </label>
+
+          <label class="admin-field admin-span-2">
+            <span>Description</span>
+            <textarea name="description" rows="2" maxlength="500"></textarea>
+          </label>
+
+          <label class="admin-field">
+            <span>Display order</span>
+            <input name="display_order" type="number" step="1" value="0" />
+          </label>
+
+          <label class="admin-check">
+            <input name="active" type="checkbox" checked />
+            <span>Show on the public menu</span>
+          </label>
+        </div>
+
+        <footer class="admin-dialog-foot">
+          <button type="button" class="admin-btn admin-btn-ghost" data-close-dialog>Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Save item</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="admin-dialog" id="calendar-dialog" aria-labelledby="calendar-dialog-title">
+      <form id="calendar-form" class="admin-form" novalidate>
+        <header class="admin-dialog-head">
+          <h2 class="admin-h2" id="calendar-dialog-title">Add calendar month</h2>
+          <button type="button" class="admin-icon-btn" data-close-dialog aria-label="Close">×</button>
+        </header>
+
+        <input type="hidden" name="editing" value="0" />
+
+        <div class="admin-form-grid">
+          <label class="admin-field">
+            <span>Month</span>
+            <input name="month" type="month" required />
+          </label>
+
+          <label class="admin-field">
+            <span>Scope</span>
+            <select name="venue_scope">
+              <option value="all">Both rooms</option>
+              <option value="farewell">Farewell</option>
+              <option value="howdy">Howdy</option>
+            </select>
+          </label>
+
+          <label class="admin-field admin-span-2">
+            <span>Image path</span>
+            <input name="image_path" required maxlength="300" placeholder="/img/calendars/december-2026-calendar.png" autocomplete="off" />
+          </label>
+
+          <label class="admin-field admin-span-2">
+            <span>Alt text</span>
+            <input name="alt" maxlength="200" placeholder="Farewell and Howdy December 2026 calendar" autocomplete="off" />
+          </label>
+        </div>
+
+        <footer class="admin-dialog-foot">
+          <button type="button" class="admin-btn admin-btn-ghost" data-close-dialog>Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Save calendar</button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>

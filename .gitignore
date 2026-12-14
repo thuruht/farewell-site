@@ -1,0 +1,38 @@
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Local env/secrets (never commit)
+.env
+.env.*
+*.local
+.dev.vars
+
+# Dependencies/build (if added later)
+node_modules/
+dist/
+.cache/
+
+# Backups/exports
+*.sql
+*.sqlite
+*.bak
+
+# Flyer-eater local artifacts (drafts are review-only until published)
+cms/drafts/
+scripts/flyer-eater/.state.json
+
+# Wrangler local state (all nested projects)
+.wrangler/
+
+# Local reference game packs (built copies live in public/)
+arcade-games-master/
+browser-games-main/
+*.zip

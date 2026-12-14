@@ -1,0 +1,30 @@
+{
+  "name": "farewell-test",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "farewell-db",
+      "database_id": "76dc7b30-005a-4268-afa0-10b2fe242253"
+    }
+  ],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "distwer.cloudflareaccess.com",
+    "ACCESS_AUD": "639a68cdd160e40766a72fb575d3014fef1b67a6b8ea1bad5782a1bd63ce6ac1,1eac5a260c7892cf179628d84e1d15cdf8dadad4a9ae39fbec1fd503166f5bec"
+  },
+  "routes": [
+    {
+      "pattern": "test.farewellcafe.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "admin.farewellcafe.com",
+      "custom_domain": true
+    }
+  ]
+}

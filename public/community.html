@@ -1,0 +1,261 @@
+<!-- Community page: notes on a shared wall, stored in D1 through /api/community. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="The Farewell / Howdy community wall — leave a short note for the neighborhood." />
+    <meta name="theme-color" content="#0b0b0eff" />
+    <title>Community — Farewell / Howdy</title>
+    <link rel="preload" href="/fonts/db.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/mrt.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hnb2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bebas-neue:400|caveat:400|permanent-marker:400|special-elite:400&amp;display=swap" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/community.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="top-bar">
+      <div class="page-width top-bar-inside">
+        <div class="venue-strip" aria-label="Venues">
+          <a class="venue-chip farewell" href="/#shows" data-venue-jump="farewell" aria-label="Farewell, 6515 Stadium Dr — see Farewell shows">
+            <img class="mascot" src="/img/brand/farewell-mascot.png" alt="" width="40" height="40" decoding="async" />
+            <div>
+              <p class="venue-title"><span class="farewell-name">FAREWELL</span></p>
+              <p class="address">6515 Stadium Dr</p>
+            </div>
+          </a>
+          <span class="venue-join" aria-hidden="true">&amp;</span>
+          <a class="venue-chip howdy" href="/#shows" data-venue-jump="howdy" aria-label="Howdy, 6523 Stadium Dr — see Howdy shows">
+            <img class="mascot" src="/img/brand/howdy-mascot.png" alt="" width="40" height="40" decoding="async" />
+            <div>
+              <p class="venue-title"><span class="howdy-name">HOWDY</span></p>
+              <p class="address">6523 Stadium Dr</p>
+            </div>
+          </a>
+        </div>
+        <nav class="page-links" aria-label="Primary">
+          <a href="/#shows">Shows</a>
+          <a href="/#menu">Menu</a>
+          <a href="/community.html" aria-current="page">Community</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="community-hero">
+        <div class="page-width">
+          <p class="label">Community</p>
+          <h1 class="community-title">The wall</h1>
+          <p class="community-lede">
+            A shared board for short notes, shout-outs, and whatever else you want to leave behind.
+            <strong>Keep it kind.</strong> Everything here is public.
+          </p>
+          <p class="community-jump">
+            <a class="tag" href="#games">Skip to Fun &amp; Games ↓</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="notes-heading">
+        <div class="page-width community-layout">
+          <div class="notes-panel">
+            <div class="notes-top">
+              <div>
+                <p class="label">Community wall</p>
+                <h2 id="notes-heading">Recent notes</h2>
+              </div>
+              <p class="notes-count quiet small" id="notes-count">Loading notes…</p>
+            </div>
+            <ul class="note-wall" id="note-wall" aria-label="Community notes"></ul>
+            <p class="wall-empty" id="wall-empty" hidden>No notes yet. Yours would be the first.</p>
+            <p class="notes-rules quiet small">
+              One note per thought. No slurs, no ads, no harassment. Notes are public.
+            </p>
+            <noscript>
+              <p class="status error">The wall needs JavaScript to add notes.</p>
+            </noscript>
+          </div>
+
+          <aside class="note-form-panel" aria-labelledby="form-heading">
+            <p class="label">Your turn</p>
+            <h2 id="form-heading">Leave a note</h2>
+            <form class="note-form" id="note-form" novalidate>
+              <label class="field">
+                <span>Name <em class="field-note">optional</em></span>
+                <input id="note-name" name="name" type="text" maxlength="20" autocomplete="nickname" placeholder="anon" />
+              </label>
+
+              <label class="field">
+                <span class="field-head"><span>Your note</span><span class="field-count" id="note-count">0 / 32</span></span>
+                <input id="note-text" class="note-text-input" name="note" type="text" maxlength="32" placeholder="keep it short" />
+                <span class="field-hint">A few words or a drawing — either one works.</span>
+              </label>
+
+              <fieldset class="field note-color-field">
+                <legend>Note color</legend>
+                <div class="swatches">
+                  <label class="swatch" style="--swatch: #cda8ffff">
+                    <input type="radio" name="color" value="#cda8ffff" checked />
+                    <span class="swatch-dot" aria-hidden="true"></span>
+                    <span class="for-screen-readers">Lilac</span>
+                  </label>
+                  <label class="swatch" style="--swatch: #fc86cfff">
+                    <input type="radio" name="color" value="#fc86cfff" />
+                    <span class="swatch-dot" aria-hidden="true"></span>
+                    <span class="for-screen-readers">Pink</span>
+                  </label>
+                  <label class="swatch" style="--swatch: #00e2ffff">
+                    <input type="radio" name="color" value="#00e2ffff" />
+                    <span class="swatch-dot" aria-hidden="true"></span>
+                    <span class="for-screen-readers">Cyan</span>
+                  </label>
+                  <label class="swatch" style="--swatch: #f5f1e8ff">
+                    <input type="radio" name="color" value="#f5f1e8ff" />
+                    <span class="swatch-dot" aria-hidden="true"></span>
+                    <span class="for-screen-readers">Cream</span>
+                  </label>
+                  <label class="swatch" style="--swatch: #ffd24aff">
+                    <input type="radio" name="color" value="#ffd24aff" />
+                    <span class="swatch-dot" aria-hidden="true"></span>
+                    <span class="for-screen-readers">Amber</span>
+                  </label>
+                  <label class="swatch" style="--swatch: #ff8f7aff">
+                    <input type="radio" name="color" value="#ff8f7aff" />
+                    <span class="swatch-dot" aria-hidden="true"></span>
+                    <span class="for-screen-readers">Coral</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <span id="face-label">Typeface</span>
+                <div class="face-picker" id="face-picker">
+                  <button type="button" class="select face-button" id="face-button" aria-haspopup="listbox" aria-controls="face-menu" aria-expanded="false" aria-labelledby="face-label face-value">
+                    <span class="face-button-label face-dirk" id="face-value">Dirk Black</span>
+                    <span class="face-caret" aria-hidden="true"></span>
+                  </button>
+                  <ul class="face-menu" id="face-menu" role="listbox" aria-labelledby="face-label">
+                    <li class="face-menu-item face-bebas" id="face-option-bebas" role="option" aria-selected="false" data-value="bebas" data-label="Bebas Neue" tabindex="-1">Bebas Neue</li>
+                    <li class="face-menu-item face-caveat" id="face-option-caveat" role="option" aria-selected="false" data-value="caveat" data-label="Caveat" tabindex="-1">Caveat</li>
+                    <li class="face-menu-item face-dirk" id="face-option-dirk" role="option" aria-selected="true" data-value="dirk" data-label="Dirk Black" tabindex="-1">Dirk Black</li>
+                    <li class="face-menu-item face-stencil" id="face-option-stencil" role="option" aria-selected="false" data-value="stencil" data-label="Dirk Stencil" tabindex="-1">Dirk Stencil</li>
+                    <li class="face-menu-item face-helvetica" id="face-option-helvetica" role="option" aria-selected="false" data-value="helvetica" data-label="Helvetica Neue Bold" tabindex="-1">Helvetica Neue Bold</li>
+                    <li class="face-menu-item face-kabel" id="face-option-kabel" role="option" aria-selected="false" data-value="kabel" data-label="Kabel Black" tabindex="-1">Kabel Black</li>
+                    <li class="face-menu-item face-manicotti" id="face-option-manicotti" role="option" aria-selected="false" data-value="manicotti" data-label="Manicotti" tabindex="-1">Manicotti</li>
+                    <li class="face-menu-item face-marker" id="face-option-marker" role="option" aria-selected="false" data-value="marker" data-label="Permanent Marker" tabindex="-1">Permanent Marker</li>
+                    <li class="face-menu-item face-elite" id="face-option-elite" role="option" aria-selected="false" data-value="elite" data-label="Special Elite" tabindex="-1">Special Elite</li>
+                  </ul>
+                  <input type="hidden" id="note-typeface" name="typeface" value="dirk" />
+                </div>
+              </div>
+
+              <fieldset class="drawing-field">
+                <legend>Drawing <em class="field-note">optional</em></legend>
+                <div class="draw-tools">
+                  <div class="brush-sizes" role="group" aria-label="Brush size">
+                    <button type="button" class="brush-button" data-size="2" aria-pressed="false" aria-label="Thin brush"><span class="brush-dot brush-thin" aria-hidden="true"></span></button>
+                    <button type="button" class="brush-button" data-size="5" aria-pressed="true" aria-label="Medium brush"><span class="brush-dot brush-medium" aria-hidden="true"></span></button>
+                    <button type="button" class="brush-button" data-size="10" aria-pressed="false" aria-label="Thick brush"><span class="brush-dot brush-thick" aria-hidden="true"></span></button>
+                  </div>
+                  <div class="draw-actions">
+                    <button type="button" class="small-button" id="draw-undo">Undo</button>
+                    <button type="button" class="small-button" id="draw-clear">Clear</button>
+                  </div>
+                </div>
+                <canvas id="draw-pad" class="draw-pad" width="480" height="360" role="img" aria-label="Drawing pad" aria-describedby="draw-hint"></canvas>
+                <span class="field-hint" id="draw-hint">Draw with a finger, mouse, or pen. The background stays clear.</span>
+              </fieldset>
+
+              <button class="button button-main" type="submit">Post note</button>
+              <p class="status" id="note-status" role="status" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+      </section>
+
+      <section class="block block-alt games-section" id="games" aria-labelledby="games-heading">
+        <div class="page-width">
+          <div class="block-top block-top-split">
+            <div>
+              <p class="label">Fun &amp; games</p>
+              <h2 id="games-heading">The arcade</h2>
+            </div>
+            <div class="tabs games-tabs" role="tablist" aria-label="Game collections">
+              <button type="button" class="tab active" id="games-tab-browser" role="tab" aria-selected="true" aria-controls="games-panel-browser" data-games-tab="browser">
+                Classics (12)
+              </button>
+              <button type="button" class="tab" id="games-tab-arcade" role="tab" aria-selected="false" aria-controls="games-panel-arcade" data-games-tab="arcade">
+                Retro Arcade (180)
+              </button>
+            </div>
+          </div>
+
+          <p class="quiet small games-lede">
+            Play 12 built-in HTML5 canvas classics instantly in your browser, or fire up 180 Neo Geo, Capcom, MAME, and DOS cabinets.
+          </p>
+
+          <div class="games-panel" id="games-panel-browser" role="tabpanel" aria-labelledby="games-tab-browser">
+            <div class="games-grid" id="browser-games-grid"></div>
+          </div>
+
+          <div class="games-panel" id="games-panel-arcade" role="tabpanel" aria-labelledby="games-tab-arcade" hidden>
+            <div class="arcade-toolbar">
+              <label class="arcade-search-field">
+                <span class="for-screen-readers">Search retro arcade games</span>
+                <input id="arcade-search" type="search" placeholder="Search 180 games (Metal Slug, King of Fighters, Bomberman…)" autocomplete="off" />
+              </label>
+              <p class="quiet small arcade-count" id="arcade-count"></p>
+            </div>
+            <div class="filter-buttons arcade-filters" id="arcade-filters" role="group" aria-label="Filter by platform"></div>
+            <p class="status" id="arcade-status" role="status" aria-live="polite"></p>
+            <div class="games-grid" id="arcade-games-grid"></div>
+            <div class="arcade-more-wrap" id="arcade-more-wrap" hidden>
+              <button type="button" class="button" id="arcade-show-more">Show more games</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="arcade-dialog" id="arcade-dialog" aria-labelledby="arcade-dialog-title">
+        <div class="arcade-bar">
+          <div class="arcade-bar-info">
+            <h3 class="arcade-dialog-title" id="arcade-dialog-title">Game</h3>
+            <span class="tag arcade-dialog-meta" id="arcade-dialog-meta"></span>
+          </div>
+          <div class="arcade-bar-actions">
+            <button type="button" class="small-button" id="arcade-fullscreen">Fullscreen</button>
+            <button type="button" class="small-button" id="arcade-close" aria-label="Close game">Close</button>
+          </div>
+        </div>
+        <div class="arcade-stage" id="arcade-stage">
+          <iframe id="arcade-frame" class="arcade-frame" title="Game cabinet" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="arcade-controls-bar">
+          <div class="arcade-controls-list" id="arcade-dialog-controls"></div>
+          <p class="quiet small arcade-focus-hint">Click the game screen if keyboard controls don't respond. Press Esc or Close to exit.</p>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="bottom">
+      <div class="page-width bottom-inside">
+        <p class="quiet small">© <span id="footer-year"></span> Farewell / Howdy · Kansas City, MO · static snapshot, last published <span id="last-published">—</span></p>
+        <div class="links-row">
+          <a class="link" href="https://instagram.com/farewellkcmo" target="_blank" rel="noopener noreferrer">Farewell IG</a>
+          <a class="link" href="https://www.facebook.com/farewelltransmission" target="_blank" rel="noopener noreferrer">Farewell FB</a>
+          <a class="link" href="https://instagram.com/howdykcmo" target="_blank" rel="noopener noreferrer">Howdy IG</a>
+          <a class="link" href="https://www.facebook.com/howdykcmo" target="_blank" rel="noopener noreferrer">Howdy FB</a>
+          <a class="link" href="https://www.instagram.com/howdydiythrift/" target="_blank" rel="noopener noreferrer">Howdy Thrift IG</a>
+          <a class="link" id="booking-link" href="mailto:booking@farewellcafe.com">booking@farewellcafe.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/community.js"></script>
+    <script type="module" src="/js/games.js?v=2"></script>
+  </body>
+</html>

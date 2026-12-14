@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "timezone": "America/Chicago",
+    "last_published": "2026-12-08T00:00:00-06:00"
+  },
+  "site": {
+    "name": "Farewell / Howdy",
+    "city": "Kansas City, MO",
+    "tagline": "Live music, drinks, food, and community.",
+    "booking_email": "booking@farewellcafe.com",
+    "community_endpoint": "/api/community",
+    "primary_cta": {
+      "label": "See upcoming shows",
+      "href": "#events"
+    }
+  },
+  "venues": [
+    {
+      "id": "farewell",
+      "name": "Farewell",
+      "address": "6515 Stadium Dr, Kansas City, MO 64129",
+      "age_policy": "21+ unless with parent or legal guardian",
+      "default_event_time": "Doors at 7pm / Music at 8pm",
+      "instagram": "https://instagram.com/farewellkcmo",
+      "facebook": "https://www.facebook.com/farewelltransmission",
+      "mascot": "/img/brand/farewell-mascot.png",
+      "wordmark_font": "ds",
+      "accent": "#b0ee00ff"
+    },
+    {
+      "id": "howdy",
+      "name": "Howdy",
+      "address": "6523 Stadium Dr, Kansas City, MO 64129",
+      "age_policy": "All ages",
+      "default_event_time": "Doors at 7pm / Music at 8pm",
+      "instagram": "https://instagram.com/howdykcmo",
+      "facebook": "https://www.facebook.com/howdykcmo",
+      "mascot": "/img/brand/howdy-mascot.png",
+      "wordmark_font": "mrt",
+      "accent": "#00e2ffff"
+    }
+  ],
+  "menus": {
+    "drinks": {
+      "title": "Drinks",
+      "venue": "both",
+      "updated_at": "2026-12-08",
+      "notes": "Selection rotates. Ask staff for current taps and specials.",
+      "categories": [
+        {
+          "name": "Cocktails",
+          "items": [
+            {
+              "name": "Stray Dog",
+              "description": "Tito's vodka, kahlua, non-dairy milk.",
+              "price": "$9",
+              "tags": [],
+              "status": "active"
+            },
+            {
+              "name": "Cransylvania",
+              "description": "Old Grand-Dad bourbon, cranberry, lemon, maple, sparkling water.",
+              "price": "$9",
+              "tags": [],
+              "status": "active"
+            },
+            {
+              "name": "Rye & Gosling",
+              "description": "Roulette rye, lime, ginger beer, aromatic bitters.",
+              "price": "$7",
+              "tags": [],
+              "status": "active"
+            }
+          ]
+        },
+        {
+          "name": "Beer & NA",
+          "items": [
+            {
+              "name": "Rotating Draft / Cans",
+              "description": "Ask for current options.",
+              "price": "varies",
+              "tags": [],
+              "status": "active"
+            },
+            {
+              "name": "NA Options",
+              "description": "Non-alcoholic selections available.",
+              "price": "varies",
+              "tags": [
+                "na"
+              ],
+              "status": "active"
+            }
+          ]
+        }
+      ]
+    },
+    "food": {
+      "title": "Food",
+      "venue": "both",
+      "updated_at": "2026-12-08",
+      "notes": "Food menu coming online. Update these items in CMS/admin publish flow.",
+      "categories": [
+        {
+          "name": "Snacks",
+          "items": [
+            {
+              "name": "Chips & Salsa",
+              "description": "House snack option (sample placeholder).",
+              "price": "$5",
+              "tags": [
+                "veg"
+              ],
+              "status": "active"
+            }
+          ]
+        },
+        {
+          "name": "Hot Food",
+          "items": [
+            {
+              "name": "Special",
+              "description": "Ask staff about current food offering.",
+              "price": "MP",
+              "tags": [],
+              "status": "active"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "links": {
+    "instagram_farewell": "https://instagram.com/farewellkcmo",
+    "instagram_howdy": "https://instagram.com/howdykcmo",
+    "facebook_farewell": "https://www.facebook.com/farewelltransmission",
+    "facebook_howdy": "https://www.facebook.com/howdykcmo"
+  },
+  "calendars": [
+    {
+      "month": "2026-12",
+      "label": "December 2026",
+      "alt": "Farewell and Howdy December 2026 calendar",
+      "images": {
+        "all": "/img/calendars/december-2026-calendar.png"
+      }
+    }
+  ]
+}
