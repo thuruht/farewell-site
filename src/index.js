@@ -28,6 +28,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Admin is only protected (Access JWT) on its canonical hosts; bounce the
+    // apex/www copies to admin.farewellcafe.com instead of half-loading there.
+    if (
+      url.pathname.startsWith("/admin") &&
+      url.hostname !== "admin.farewellcafe.com" &&
+      url.hostname !== "test.farewellcafe.com"
+    ) {
+      return Response.redirect(new URL(url.pathname + url.search, "https://admin.farewellcafe.com"), 307);
+    }
+
     if (url.hostname === "admin.farewellcafe.com" && url.pathname === "/") {
       return Response.redirect(new URL("/admin/", url), 302);
     }
