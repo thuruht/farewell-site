@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 1,
     "timezone": "America/Chicago",
-    "last_published": "2026-12-14T17:00:16.160Z",
+    "last_published": "2026-12-14T17:53:02.666Z",
     "source": "exported-from-farwhy_uni-d1",
     "kind": "upcoming"
   },
@@ -28,6 +28,24 @@
       "is_featured": false,
       "source": "flyer-eater",
       "slack_ts": "1794193114.615249"
+    },
+    {
+      "id": "event_25062180-026e-4419-94d3-cfbcdb76610d",
+      "title": "Fri, Dec 18",
+      "date": "2026-12-18",
+      "time": "Doors at 7pm / Music at 8pm",
+      "venue": "howdy",
+      "imageUrl": "/img/flyers/1be8845d871e1c468068317e69604a182851ea2e39bd89e773d594778c33fe5f.jpg",
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "All ages",
+      "performers": [],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "flyer-eater",
+      "slack_ts": "1792778949.494469"
     },
     {
       "id": "event_42ea62a7-290e-41ba-bdc5-6ccba3fdb611",
