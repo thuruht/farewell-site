@@ -48,7 +48,7 @@
           <div>
             <p class="admin-eyebrow">Dashboard</p>
             <h1 class="admin-h1" id="overview-title">Everything in one place</h1>
-            <p class="admin-lede">Editorial data lives in D1. Public pages read the static site plus the live community API.</p>
+            <p class="admin-lede">Manage shows, menus, calendars, and wall notes.</p>
           </div>
           <button type="button" class="admin-btn admin-btn-ghost" data-refresh="overview">Refresh</button>
         </div>
@@ -67,7 +67,7 @@
             <h2 class="admin-h2">Jump back in</h2>
             <div class="admin-quick">
               <button type="button" class="admin-quick-btn" data-view="events"><span>Events</span><small>Add, edit, cancel shows</small></button>
-              <button type="button" class="admin-quick-btn" data-view="menus"><span>Menus</span><small>Drinks and food for both rooms</small></button>
+              <button type="button" class="admin-quick-btn" data-view="menus"><span>Menus</span><small>Drinks and food at Farewell</small></button>
               <button type="button" class="admin-quick-btn" data-view="calendar"><span>Calendar</span><small>Point a month at its image</small></button>
               <button type="button" class="admin-quick-btn" data-view="community"><span>Community</span><small>Hide or remove notes</small></button>
             </div>
@@ -75,7 +75,7 @@
           <div class="admin-card">
             <h2 class="admin-h2">Last publish</h2>
             <div id="overview-publish" class="admin-muted">No publish recorded yet.</div>
-            <p class="admin-note">Publishing the KV snapshot is still a separate step. Edits here are live in D1 immediately.</p>
+            <p class="admin-note">Edits save here right away. The public site refreshes on the next publish — automatic after flyer scans.</p>
           </div>
         </div>
       </section>
@@ -83,9 +83,9 @@
       <section class="admin-panel" data-panel="events" aria-labelledby="events-title" hidden>
         <div class="admin-panel-head">
           <div>
-            <p class="admin-eyebrow">Editorial</p>
+            <p class="admin-eyebrow">Shows</p>
             <h1 class="admin-h1" id="events-title">Events</h1>
-            <p class="admin-lede">One row per show. Dates are stored as YYYY-MM-DD.</p>
+            <p class="admin-lede">One row per show. Dates look like 2026-12-25.</p>
           </div>
           <button type="button" class="admin-btn admin-btn-primary" data-new-event>New event</button>
         </div>
@@ -120,9 +120,9 @@
       <section class="admin-panel" data-panel="menus" aria-labelledby="menus-title" hidden>
         <div class="admin-panel-head">
           <div>
-            <p class="admin-eyebrow">Editorial</p>
+            <p class="admin-eyebrow">Food &amp; drink</p>
             <h1 class="admin-h1" id="menus-title">Menus</h1>
-            <p class="admin-lede">Pick a room and a menu, then edit items in place.</p>
+            <p class="admin-lede">Pick a room, then edit its drinks or food.</p>
           </div>
           <button type="button" class="admin-btn admin-btn-primary" data-new-menu-item>Add item</button>
         </div>
@@ -145,9 +145,9 @@
       <section class="admin-panel" data-panel="calendar" aria-labelledby="calendar-title" hidden>
         <div class="admin-panel-head">
           <div>
-            <p class="admin-eyebrow">Editorial</p>
+            <p class="admin-eyebrow">Monthly poster</p>
             <h1 class="admin-h1" id="calendar-title">Calendar</h1>
-            <p class="admin-lede">Each month points at a calendar image already in the static site.</p>
+            <p class="admin-lede">Pick which poster shows for each month.</p>
           </div>
           <button type="button" class="admin-btn admin-btn-primary" data-new-calendar>Add month</button>
         </div>
@@ -243,12 +243,12 @@
           </label>
 
           <label class="admin-field admin-span-2">
-            <span>Flyer image path</span>
+            <span>Flyer image</span>
             <input name="flyer_image_url" maxlength="300" placeholder="/img/flyers/show.webp" autocomplete="off" />
           </label>
 
           <label class="admin-field admin-span-2">
-            <span>Ticket URL</span>
+            <span>Ticket link</span>
             <input name="ticket_url" type="url" maxlength="500" placeholder="https://…" autocomplete="off" />
           </label>
 
@@ -307,7 +307,7 @@
           </label>
 
           <label class="admin-field">
-            <span>Display order</span>
+            <span>Position</span>
             <input name="display_order" type="number" step="1" value="0" />
           </label>
 
@@ -340,7 +340,7 @@
           </label>
 
           <label class="admin-field">
-            <span>Scope</span>
+            <span>Rooms</span>
             <select name="venue_scope">
               <option value="all">Both rooms</option>
               <option value="farewell">Farewell</option>
@@ -349,12 +349,12 @@
           </label>
 
           <label class="admin-field admin-span-2">
-            <span>Image path</span>
+            <span>Calendar image</span>
             <input name="image_path" required maxlength="300" placeholder="/img/calendars/december-2026-calendar.png" autocomplete="off" />
           </label>
 
           <label class="admin-field admin-span-2">
-            <span>Alt text</span>
+            <span>Image description</span>
             <input name="alt" maxlength="200" placeholder="Farewell and Howdy December 2026 calendar" autocomplete="off" />
           </label>
         </div>

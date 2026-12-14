@@ -159,7 +159,7 @@ function updateCharCount() {
 function syncComposer() {
   const input = qs("note-text");
   if (!input) return;
-  const face = qs("note-typeface")?.value || "dirk";
+  const face = safeFace(qs("note-typeface")?.value);
   input.className = `note-text-input face-${face}`;
   input.style.setProperty("--note-color", currentColor());
 }
@@ -307,8 +307,22 @@ function exportDrawing() {
   trimmed.height = bottom - top + 1;
   trimmed.getContext("2d").drawImage(pad.canvas, left, top, trimmed.width, trimmed.height, 0, 0, trimmed.width, trimmed.height);
 
-  const webp = trimmed.toDataURL("image/webp", 0.82);
-  return webp.startsWith("data:image/webp") ? webp : trimmed.toDataURL("image/png");
+  const encode = (c) => {
+    const url = c.toDataURL("image/webp", 0.82);
+    return url.startsWith("data:image/webp") ? url : c.toDataURL("image/png");
+  };
+  let out = encode(trimmed);
+  const MAX_URL_CHARS = Math.ceil((100 * 1024 * 4) / 3) + 30;
+  let scale = 0.75;
+  while (out.length > MAX_URL_CHARS && trimmed.width * scale >= 40) {
+    const smaller = document.createElement("canvas");
+    smaller.width = Math.max(1, Math.round(trimmed.width * scale));
+    smaller.height = Math.max(1, Math.round(trimmed.height * scale));
+    smaller.getContext("2d").drawImage(trimmed, 0, 0, smaller.width, smaller.height);
+    out = encode(smaller);
+    scale *= 0.75;
+  }
+  return out;
 }
 
 function resetPad() {
@@ -417,7 +431,7 @@ async function loadSite() {
     if (!res.ok) throw new Error(`site.json ${res.status}`);
     state.site = await res.json();
     const endpoint = state.site?.site?.community_endpoint || state.site?.community_endpoint;
-    if (typeof endpoint === "string" && endpoint.startsWith("/")) state.endpoint = endpoint;
+    if (typeof endpoint === "string" && endpoint.startsWith("/") && !endpoint.startsWith("//")) state.endpoint = endpoint;
     const booking = qs("booking-link");
     if (booking && state.site?.site?.booking_email) {
       booking.href = `mailto:${state.site.site.booking_email}`;
@@ -440,8 +454,12 @@ async function loadWall() {
     renderWall();
   } catch (error) {
     console.warn("Could not load the community wall.", error);
-    setStatus("The wall is unavailable right now. Try reloading in a moment.", "error");
-    updateCount();
+    setStatus("Wall's down. Reload in a bit.", "error");
+    const empty = qs("wall-empty");
+    if (empty) {
+      empty.textContent = "The wall is unavailable right now.";
+      empty.hidden = false;
+    }
   }
 }
 
@@ -505,7 +523,7 @@ async function handleSubmit(event) {
       state.notes.unshift(saved);
       state.notes = state.notes.slice(0, MAX_NOTES);
       renderWall();
-      const item = qs("note-wall")?.querySelector(`[data-id="${saved.id}"]`);
+      const item = qs("note-wall")?.querySelector(`[data-id="${CSS.escape(saved.id)}"]`);
       if (item) {
         item.classList.add("is-new");
         window.setTimeout(() => item.classList.remove("is-new"), 300);
@@ -523,7 +541,7 @@ async function handleSubmit(event) {
     setStatus("Posted.");
   } catch (error) {
     if (error.status === 429) {
-      setStatus("Slow down a little — try again in a few minutes.", "error");
+      setStatus("Slow down — try again in a few minutes.", "error");
     } else if (error.status === 413) {
       setStatus("That drawing is too large. Try a smaller one.", "error");
     } else if (error.message === "Nothing to post") {
@@ -553,6 +571,11 @@ async function init() {
   syncComposer();
   document.querySelectorAll('input[name="color"]').forEach((radio) => {
     radio.addEventListener("change", syncComposer);
+  });
+  document.querySelectorAll("[data-venue-jump]").forEach((link) => {
+    link.addEventListener("click", () => {
+      try { localStorage.setItem("fwhy_venue_filter_v1", link.getAttribute("data-venue-jump") || "all"); } catch {}
+    });
   });
 
   await loadSite();

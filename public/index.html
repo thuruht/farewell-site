@@ -60,32 +60,44 @@
               <p class="label">Shows</p>
               <h2 id="shows-heading">Who’s playing</h2>
             </div>
-            <div class="show-filters" aria-label="Show filters">
-              <div class="filter-buttons" role="group" aria-label="Venue">
-                <button type="button" class="filter-button active" data-venue="all">All</button>
-                <button type="button" class="filter-button filter-button-farewell" data-venue="farewell">Farewell</button>
-                <button type="button" class="filter-button filter-button-howdy" data-venue="howdy">Howdy</button>
+            <div class="show-filters" role="group" aria-label="Show filters">
+              <div class="show-filters-pills">
+                <div class="filter-buttons" role="group" aria-label="Venue">
+                  <button type="button" class="filter-button active" data-venue="all">All</button>
+                  <button type="button" class="filter-button filter-button-farewell" data-venue="farewell">Farewell</button>
+                  <button type="button" class="filter-button filter-button-howdy" data-venue="howdy">Howdy</button>
+                </div>
+                <div class="filter-buttons" role="group" aria-label="View">
+                  <button type="button" class="filter-button" data-view="list">List</button>
+                  <button type="button" class="filter-button active" data-view="flyers">Flyers</button>
+                  <button type="button" class="filter-button" data-view="split">Split</button>
+                  <button type="button" class="filter-button" data-view="calendar">Calendar</button>
+                </div>
               </div>
-              <div class="filter-buttons" role="group" aria-label="View">
-                <button type="button" class="filter-button" data-view="list">List</button>
-                <button type="button" class="filter-button" data-view="flyers">Flyers</button>
-                <button type="button" class="filter-button active" data-view="calendar">Calendar</button>
-                <button type="button" class="filter-button" id="shows-rotate" aria-pressed="false">Auto rotate</button>
+              <div class="show-filters-selects">
+                <select id="venue-select" aria-label="Venue">
+                  <option value="all">All venues</option>
+                  <option value="farewell">Farewell</option>
+                  <option value="howdy">Howdy</option>
+                </select>
+                <select id="view-select" aria-label="View">
+                  <option value="list">List</option>
+                  <option value="flyers" selected>Flyers</option>
+                  <option value="split">Split</option>
+                  <option value="calendar">Calendar</option>
+                </select>
               </div>
-              <select id="venue-filter" class="select hidden-select" aria-hidden="true" tabindex="-1">
-                <option value="all">All venues</option>
-                <option value="farewell">Farewell</option>
-                <option value="howdy">Howdy</option>
-              </select>
+              <button type="button" class="filter-button" id="shows-rotate" aria-pressed="false">Auto rotate</button>
             </div>
           </div>
 
+          <div class="show-panels" id="show-panels">
           <div class="show-panel" id="view-list" data-view-panel="list" hidden>
             <div id="events-status" class="status" role="status" aria-live="polite">Loading shows…</div>
             <div id="events-list" class="show-list" aria-label="Upcoming events"></div>
           </div>
 
-          <div class="show-panel" id="view-flyers" data-view-panel="flyers" hidden>
+          <div class="show-panel" id="view-flyers" data-view-panel="flyers">
             <div class="flyer-filters">
               <div class="filter-buttons" role="group" aria-label="Flyer time">
                 <button type="button" class="filter-button active" data-flyer-time="upcoming">Upcoming</button>
@@ -96,17 +108,18 @@
             <div id="flyer-wall" class="flyer-wall" aria-label="Flyer wall"></div>
           </div>
 
-          <div class="show-panel" id="view-calendar" data-view-panel="calendar">
+          <div class="show-panel" id="view-calendar" data-view-panel="calendar" hidden>
             <div class="calendar-top">
               <div class="calendar-month">
                 <button class="small-button" id="calendar-prev" type="button" aria-label="Previous month">◀</button>
-                <p class="quiet small" id="calendar-heading">December 2026</p>
+                <p class="quiet small" id="calendar-heading">Calendar</p>
                 <button class="small-button" id="calendar-next" type="button" aria-label="Next month">▶</button>
               </div>
-              <a class="link" id="calendar-download" href="/img/calendars/december-2026-calendar.png" download>Download image</a>
+              <a class="link" id="calendar-download" hidden>Download image</a>
             </div>
             <p class="quiet small" id="calendar-note"></p>
             <div class="calendar-figure" id="calendar-images"></div>
+          </div>
           </div>
         </div>
       </section>
@@ -120,7 +133,7 @@
             </div>
           </div>
           <p class="menu-open-row"><button class="button button-main" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="menu-popup-panel">🍸 Farewell menu</button></p>
-          <p class="quiet small">Full drinks menu + food in the popup — both served at Farewell.</p>
+          <p class="quiet small">Drinks + food. Farewell only.</p>
         </div>
       </section>
 
@@ -137,7 +150,7 @@
 
     <footer class="bottom">
       <div class="page-width bottom-inside">
-        <p class="quiet small">© <span id="footer-year"></span> Farewell / Howdy · Kansas City, MO · static snapshot, last published <span id="last-published">—</span></p>
+        <p class="quiet small">© <span id="footer-year"></span> Farewell / Howdy · Kansas City, MO · Last published <span id="last-published">—</span></p>
         <div class="links-row">
           <a class="link" href="https://instagram.com/farewellkcmo" target="_blank" rel="noopener noreferrer">Farewell IG</a>
           <a class="link" href="https://www.facebook.com/farewelltransmission" target="_blank" rel="noopener noreferrer">Farewell FB</a>
@@ -156,7 +169,7 @@
         <button class="small-button" value="close" aria-label="Close flyer">Close</button>
       </form>
       <figure class="flyer-viewer-figure">
-        <img id="flyer-viewer-image" src="" alt="" />
+        <img id="flyer-viewer-image" alt="" />
         <figcaption class="flyer-viewer-caption" id="flyer-viewer-caption"></figcaption>
       </figure>
     </dialog>

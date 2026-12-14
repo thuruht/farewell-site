@@ -44,11 +44,11 @@ async function api(path, options = {}) {
   try {
     res = await fetch(`/admin/api${path}`, init);
   } catch {
-    throw new ApiError("Could not reach the admin API. Your Access session may have expired — reload to sign in again.", 0);
+    throw new ApiError("Can't reach the editor right now. Reload the page to sign in again.", 0);
   }
 
   if (res.status === 401 || res.status === 403) {
-    throw new ApiError("Your Access session expired. Reload the page to sign in again.", res.status);
+    throw new ApiError("Your sign-in expired. Reload the page to sign in again.", res.status);
   }
 
   if (!res.ok) {
@@ -646,7 +646,7 @@ function renderCalendars() {
   clear(wrap);
 
   if (!state.calendars.length) {
-    wrap.append(emptyState("No calendar months yet. Add one and point it at an image path."));
+    wrap.append(emptyState("No calendar months yet. Add one and pick its poster."));
     return;
   }
 
@@ -914,7 +914,7 @@ function wire() {
   $("[data-new-menu-item]").addEventListener("click", () => {
     const menu = currentMenu();
     if (!menu) {
-      showAlert("Choose an existing menu first, or run the 0002 migration to create one.");
+      showAlert("No menu set up here yet.");
       return;
     }
     openMenuItemDialog(null, menu);
@@ -951,7 +951,7 @@ async function loadSession() {
   const email = $("#session-email");
   try {
     const data = await api("/session");
-    badge.textContent = "Access verified";
+    badge.textContent = "Signed in";
     email.textContent = data.email || "signed in";
     email.title = data.email || "";
   } catch (error) {

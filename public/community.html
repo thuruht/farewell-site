@@ -48,7 +48,7 @@
           <p class="label">Community</p>
           <h1 class="community-title">The wall</h1>
           <p class="community-lede">
-            A shared board for short notes, shout-outs, and whatever else you want to leave behind.
+            Short notes on the wall. Drawings welcome.
           </p>
           <p class="community-jump">
             <a class="tag" href="#games">Skip to Fun &amp; Games ↓</a>
@@ -69,7 +69,7 @@
             <ul class="note-wall" id="note-wall" aria-label="Community notes"></ul>
             <p class="wall-empty" id="wall-empty" hidden>No notes yet. Yours would be the first.</p>
             <noscript>
-              <p class="status error">The wall needs JavaScript to add notes.</p>
+              <p class="status error">The wall and the arcade need JavaScript.</p>
             </noscript>
           </div>
 
@@ -159,8 +159,8 @@
                     <button type="button" class="small-button" id="draw-clear">Clear</button>
                   </div>
                 </div>
-                <canvas id="draw-pad" class="draw-pad" width="480" height="360" role="img" aria-label="Drawing pad" aria-describedby="draw-hint"></canvas>
-                <span class="field-hint" id="draw-hint">Draw with a finger, mouse, or pen. The background stays clear.</span>
+                <canvas id="draw-pad" class="draw-pad" width="480" height="360" aria-label="Drawing pad (mouse, touch, or pen)" aria-describedby="draw-hint"></canvas>
+                <span class="field-hint" id="draw-hint">Draw with a finger, mouse, or pen.</span>
               </fieldset>
 
               <button class="button button-main" type="submit">Post note</button>
@@ -179,16 +179,16 @@
             </div>
             <div class="tabs games-tabs" role="tablist" aria-label="Game collections">
               <button type="button" class="tab active" id="games-tab-browser" role="tab" aria-selected="true" aria-controls="games-panel-browser" data-games-tab="browser">
-                Classics (12)
+                Classics
               </button>
               <button type="button" class="tab" id="games-tab-arcade" role="tab" aria-selected="false" aria-controls="games-panel-arcade" data-games-tab="arcade">
-                Retro Arcade (180)
+                Retro Arcade
               </button>
             </div>
           </div>
 
           <p class="quiet small games-lede">
-            Play 12 built-in HTML5 canvas classics instantly in your browser, or fire up 180 Neo Geo, Capcom, MAME, and DOS cabinets.
+            Browser classics up top. Arcade ROMs below — Neo Geo, Capcom, MAME, DOS.
           </p>
 
           <div class="games-panel" id="games-panel-browser" role="tabpanel" aria-labelledby="games-tab-browser">
@@ -199,7 +199,7 @@
             <div class="arcade-toolbar">
               <label class="arcade-search-field">
                 <span class="for-screen-readers">Search retro arcade games</span>
-                <input id="arcade-search" type="search" placeholder="Search 180 games (Metal Slug, King of Fighters, Bomberman…)" autocomplete="off" />
+                <input id="arcade-search" type="search" placeholder="Search games (Metal Slug, King of Fighters, Bomberman…)" autocomplete="off" />
               </label>
               <p class="quiet small arcade-count" id="arcade-count"></p>
             </div>
@@ -229,14 +229,14 @@
         </div>
         <div class="arcade-controls-bar">
           <div class="arcade-controls-list" id="arcade-dialog-controls"></div>
-          <p class="quiet small arcade-focus-hint">Click the game screen if keyboard controls don't respond. Press Esc or Close to exit.</p>
+          <p class="quiet small arcade-focus-hint">Click the game screen if keyboard controls don't respond.</p>
         </div>
       </dialog>
     </main>
 
     <footer class="bottom">
       <div class="page-width bottom-inside">
-        <p class="quiet small">© <span id="footer-year"></span> Farewell / Howdy · Kansas City, MO · static snapshot, last published <span id="last-published">—</span></p>
+        <p class="quiet small">© <span id="footer-year"></span> Farewell / Howdy · Kansas City, MO · Last published <span id="last-published">—</span></p>
         <div class="links-row">
           <a class="link" href="https://instagram.com/farewellkcmo" target="_blank" rel="noopener noreferrer">Farewell IG</a>
           <a class="link" href="https://www.facebook.com/farewelltransmission" target="_blank" rel="noopener noreferrer">Farewell FB</a>

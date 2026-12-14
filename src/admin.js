@@ -84,14 +84,17 @@ async function requireAccess(request, env, url) {
   }
 
   if (!env.ACCESS_TEAM_DOMAIN || (!env.ACCESS_AUD && !env.ACCESS_AUD_ADMIN && !env.ACCESS_AUD_TEST)) {
-    return { ok: false, status: 503, error: "Admin auth is not configured" };
+    return { ok: false, status: 503, error: "Sign-in isn't set up yet" };
   }
 
   const token = request.headers.get("cf-access-jwt-assertion");
-  if (!token) return { ok: false, status: 401, error: "Cloudflare Access required" };
+  if (!token) return { ok: false, status: 401, error: "Sign-in required" };
 
   const claims = await verifyAccessJwt(token, env, url);
-  if (!claims.ok) return { ok: false, status: 401, error: claims.error };
+  if (!claims.ok) {
+    const expired = claims.error.includes("expired");
+    return { ok: false, status: 401, error: expired ? "Sign-in expired. Reload to sign in again." : "Sign-in failed. Reload to sign in again." };
+  }
   return { ok: true, email: claims.email };
 }
 
@@ -376,16 +379,16 @@ async function getEvent(env, id) {
 
 function validateEvent(event) {
   if (!event.title) return "Title is required";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date)) return "Date must be YYYY-MM-DD";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date)) return "Enter the date like 2026-12-25";
   {
     const [yy, mm, dd] = event.date.split("-").map(Number);
     const dt = new Date(Date.UTC(yy, mm - 1, dd));
     if (dt.getUTCFullYear() !== yy || dt.getUTCMonth() !== mm - 1 || dt.getUTCDate() !== dd) {
-      return "Date must be a real calendar date";
+      return "That date doesn't exist. Check the month and day.";
     }
   }
-  if (!VENUES.has(event.venue)) return "Venue must be farewell or howdy";
-  if (!EVENT_STATUS.has(event.status)) return "Unknown event status";
+  if (!VENUES.has(event.venue)) return "Venue has to be Farewell or Howdy";
+  if (!EVENT_STATUS.has(event.status)) return "That status isn't one of the choices";
   return "";
 }
 
@@ -443,7 +446,7 @@ async function createMenuItem(request, env) {
   const input = body.value;
 
   const menuId = Number(input.menu_id);
-  if (!Number.isInteger(menuId) || menuId <= 0) return json({ error: "menu_id is required" }, 400);
+  if (!Number.isInteger(menuId) || menuId <= 0) return json({ error: "Choose a menu first" }, 400);
   const menu = await env.DB.prepare("SELECT id FROM menus WHERE id = ?").bind(menuId).first();
   if (!menu) return json({ error: "Menu not found" }, 404);
 
@@ -582,10 +585,10 @@ async function listCalendars(env) {
 }
 
 async function upsertCalendar(request, env, month, scope) {
-  if (!/^\d{4}-\d{2}$/.test(month)) return json({ error: "Month must be YYYY-MM" }, 400);
+  if (!/^\d{4}-\d{2}$/.test(month)) return json({ error: "Enter the month like 2026-12" }, 400);
   const monthNum = Number(month.slice(5, 7));
-  if (monthNum < 1 || monthNum > 12) return json({ error: "Month must be 01-12" }, 400);
-  if (!SCOPES.has(scope)) return json({ error: "Scope must be all, farewell, or howdy" }, 400);
+  if (monthNum < 1 || monthNum > 12) return json({ error: "Month has to be 01 to 12" }, 400);
+  if (!SCOPES.has(scope)) return json({ error: "Rooms has to be Both, Farewell, or Howdy" }, 400);
 
   const body = await readJson(request);
   if (!body.ok) return json({ error: body.error }, body.status);
@@ -620,12 +623,12 @@ async function deleteCalendar(env, month, scope) {
 async function readJson(request) {
   const ct = request.headers.get("content-type") || "";
   if (!ct.toLowerCase().includes("application/json")) {
-    return { ok: false, status: 415, error: "Expected application/json" };
+    return { ok: false, status: 415, error: "Couldn't read that save. Try again." };
   }
   const declared = Number(request.headers.get("content-length") || 0);
-  if (declared > MAX_BODY) return { ok: false, status: 413, error: "Body too large" };
+  if (declared > MAX_BODY) return { ok: false, status: 413, error: "Too big — try again with less text." };
   const raw = await request.text();
-  if (raw.length > MAX_BODY) return { ok: false, status: 413, error: "Body too large" };
+  if (raw.length > MAX_BODY) return { ok: false, status: 413, error: "Too big — try again with less text." };
   try {
     const value = JSON.parse(raw);
     if (!value || typeof value !== "object" || Array.isArray(value)) {

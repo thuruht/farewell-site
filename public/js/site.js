@@ -1,47 +1,28 @@
 /*
   Farewell / Howdy public site JS (static-first v3 scaffold)
   - Loads /data/site.json, /data/events.json, /data/archive.json.
-  - Guestbook UI is off while the community page is rebuilt; the helpers stay here for reuse.
-  - Renders events and drinks/food menu.
-  - Guestbook ticker: slow default, speed control, pause/hover pause, prev/next,
-    reduced-motion support, localStorage prefs.
-  - Note form: posts to configured endpoint if present; otherwise stores locally
-    as a pending note preview and shows a friendly message.
+  - Renders shows, flyer wall, calendar, and the menu popup.
   - No framework; no build step required.
-*/
+ */
 
 const DATA = {
   site: "/data/site.json",
   events: "/data/events.json",
   archive: "/data/archive.json",
-  guestbook: "/data/guestbook.json"
 };
 
-const PREF_KEY = "fwhy_guestbook_prefs_v1";
-const LOCAL_NOTES_KEY = "fwhy_guestbook_pending_local_v1";
-const SPEEDS = {
-  slow: 35,    // px/sec
-  medium: 60,
-  fast: 95
-};
 
 const state = {
   site: null,
   events: [],
   archive: [],
-  guestbook: [],
-  menuTab: "drinks",
-  showView: "calendar",
+  showView: "flyers",
+  selectedVenue: "all",
   calendarMonth: "",
   rotateViews: true,
   rotateTimer: null,
   flyerTime: "upcoming",
   flyerTimeChosen: false,
-  notes: {
-    paused: false,
-    speed: "slow",
-    offset: 0
-  }
 };
 
 function qs(id) {
@@ -57,6 +38,14 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+function safeHref(value) {
+  const url = String(value || "").trim();
+  if (!url) return "";
+  if (/^(https?:|mailto:)/i.test(url)) return url;
+  if (url.startsWith("/") && !url.startsWith("//")) return url;
+  return "";
+}
+
 function formatDate(isoDate) {
   if (!isoDate) return "Date TBA";
   const parts = String(isoDate).split("-");
@@ -68,9 +57,14 @@ function formatDate(isoDate) {
 }
 
 function todayInKC() {
-  // Use local browser date as a simple static fallback; CMS publish will pre-split.
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  // Calendar day in Kansas City (America/Chicago), regardless of visitor TZ.
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Chicago",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date()).split("-").map(Number);
+  return new Date(parts[0], parts[1] - 1, parts[2]);
 }
 
 function isUpcoming(event) {
@@ -87,28 +81,6 @@ async function loadJson(url) {
   return res.json();
 }
 
-function loadPrefs() {
-  try {
-    const raw = localStorage.getItem(PREF_KEY);
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === "object") {
-      if (["slow", "medium", "fast"].includes(parsed.speed)) state.notes.speed = parsed.speed;
-      if (typeof parsed.paused === "boolean") state.notes.paused = parsed.paused;
-    }
-  } catch {
-    // Ignore bad local prefs; defaults are safe.
-  }
-}
-
-function savePrefs() {
-  try {
-    localStorage.setItem(PREF_KEY, JSON.stringify({ speed: state.notes.speed, paused: state.notes.paused }));
-  } catch {
-    // Ignore storage errors (private mode/quota).
-  }
-}
-
 function setStatus(id, message, kind = "") {
   const el = qs(id);
   if (!el) return;
@@ -122,7 +94,7 @@ function openFlyer(src, title, caption) {
   const cap = qs("flyer-viewer-caption");
   const titleEl = qs("flyer-viewer-title");
   if (!viewer || !img) return;
-  img.src = src || "";
+  img.src = src || "about:blank";
   img.alt = title ? `${title} flyer` : "Flyer";
   if (cap) cap.textContent = caption || "";
   if (titleEl) titleEl.textContent = title || "Flyer";
@@ -149,8 +121,7 @@ function normalizeEvent(raw) {
 }
 
 function getSelectedVenue() {
-  const filter = qs("venue-filter");
-  return filter?.value || "all";
+  return state.selectedVenue || "all";
 }
 
 function kcMonthNow() {
@@ -252,10 +223,11 @@ function renderCalendar() {
   if (download) {
     const first = pick.list[0];
     const src = first ? (typeof first === "string" ? first : first.src) : "";
-    if (src) {
+    const href = safeHref(src);
+    if (href && pick.list.length === 1) {
       download.hidden = false;
-      download.href = src;
-      download.setAttribute("download", src.split("/").pop() || "calendar");
+      download.href = href;
+      download.setAttribute("download", href.split("/").pop() || "calendar");
     } else {
       download.hidden = true;
     }
@@ -304,16 +276,28 @@ function applyVenueTheme(venue) {
 }
 
 function setupVenueSwitch() {
-  const filter = qs("venue-filter");
   const buttons = Array.from(document.querySelectorAll("[data-venue].filter-button"));
-  const saved = localStorage.getItem("fwhy_venue_filter_v1");
+  let saved = null;
+  try { saved = localStorage.getItem("fwhy_venue_filter_v1"); } catch {}
   const initial = ["all", "farewell", "howdy"].includes(saved) ? saved : "all";
-  if (filter) filter.value = initial;
+  state.selectedVenue = initial;
+  buttons.forEach((btn) => {
+    const active = btn.getAttribute("data-venue") === initial;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
   applyVenueTheme(initial);
 
   function setVenue(venue) {
     const v = ["all", "farewell", "howdy"].includes(venue) ? venue : "all";
-    if (filter) filter.value = v;
+    state.selectedVenue = v;
+    buttons.forEach((btn) => {
+      const active = btn.getAttribute("data-venue") === v;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    const venueSelect = qs("venue-select");
+    if (venueSelect) venueSelect.value = v;
     try { localStorage.setItem("fwhy_venue_filter_v1", v); } catch {}
     applyVenueTheme(v);
     renderEvents();
@@ -322,19 +306,23 @@ function setupVenueSwitch() {
   }
 
   buttons.forEach((btn) => btn.addEventListener("click", () => setVenue(btn.getAttribute("data-venue") || "all")));
-  filter?.addEventListener("change", () => setVenue(getSelectedVenue()));
+  const venueSelect = qs("venue-select");
+  if (venueSelect) {
+    venueSelect.value = initial;
+    venueSelect.addEventListener("change", () => setVenue(venueSelect.value));
+  }
 
   document.querySelectorAll("[data-venue-jump]").forEach((link) => {
     link.addEventListener("click", () => {
       setVenue(link.getAttribute("data-venue-jump") || "all");
-      showView("calendar");
+      showView("flyers");
     });
   });
 }
 
 function getFlyerItems() {
   const venue = getSelectedVenue();
-  const upcoming = state.events.filter((e) => e.status !== "cancelled");
+  const upcoming = state.events.filter((e) => e.status !== "cancelled" && isUpcoming(e));
   const past = [...state.archive, ...state.events.filter((e) => !isUpcoming(e))];
   const source = state.flyerTime === "past" ? past : upcoming;
   const filtered = source
@@ -352,7 +340,10 @@ function renderFlyerWall() {
   const wall = qs("flyer-wall");
   if (!wall) return;
   if (!state.flyerTimeChosen) {
-    const hasUpcomingFlyers = state.events.some((e) => e.imageUrl && e.status !== "cancelled");
+    const venueNow = getSelectedVenue();
+    const hasUpcomingFlyers = state.events.some(
+      (e) => e.imageUrl && e.status !== "cancelled" && isUpcoming(e) && (venueNow === "all" || e.venue === venueNow)
+    );
     const wanted = hasUpcomingFlyers ? "upcoming" : "past";
     if (wanted !== state.flyerTime) {
       state.flyerTime = wanted;
@@ -366,7 +357,6 @@ function renderFlyerWall() {
   const items = getFlyerItems();
   if (!items.length) {
     wall.innerHTML = `<p class="flyer-empty">No flyers for this filter yet.</p>`;
-    setStatus("flyer-status", "No flyers to show.", "");
     return;
   }
   wall.innerHTML = items.map((event) => {
@@ -421,6 +411,8 @@ function setupFlyerControls() {
       card.remove();
       return;
     }
+    card.removeAttribute("data-flyer-src");
+    card.removeAttribute("aria-label");
     const span = document.createElement("span");
     span.className = "flyer-fallback";
     span.textContent = card.getAttribute("data-flyer-caption") || "";
@@ -428,20 +420,35 @@ function setupFlyerControls() {
   }, true);
   const viewer = qs("flyer-viewer");
   viewer?.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+  const viewerImg = qs("flyer-viewer-image");
+  viewerImg?.addEventListener("error", () => {
+    const fig = viewerImg.closest(".flyer-viewer-figure");
+    if (fig && !fig.querySelector(".flyer-viewer-error")) {
+      const msg = document.createElement("figcaption");
+      msg.className = "flyer-viewer-caption flyer-viewer-error";
+      msg.textContent = "Image unavailable.";
+      fig.appendChild(msg);
+    }
+  });
   sync();
 }
 
 function showView(view) {
-  const order = ["list", "flyers", "calendar"];
-  state.showView = order.includes(view) ? view : "list";
+  const order = ["list", "flyers", "split", "calendar"];
+  state.showView = order.includes(view) ? view : "flyers";
   document.querySelectorAll("[data-view]").forEach((btn) => {
     const active = btn.getAttribute("data-view") === state.showView;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+  const split = state.showView === "split";
   document.querySelectorAll("[data-view-panel]").forEach((panel) => {
-    panel.hidden = panel.getAttribute("data-view-panel") !== state.showView;
+    const name = panel.getAttribute("data-view-panel");
+    panel.hidden = split ? name === "calendar" : name !== state.showView;
   });
+  qs("show-panels")?.classList.toggle("split-mode", split);
+  const viewSelect = qs("view-select");
+  if (viewSelect) viewSelect.value = state.showView;
 }
 
 function setupShowViews() {
@@ -452,13 +459,13 @@ function setupShowViews() {
   function setRotate(on) {
     state.rotateViews = Boolean(on) && !reduced.matches;
     if (rotateBtn) {
-      rotateBtn.textContent = state.rotateViews ? "Auto: on" : "Auto: off";
       rotateBtn.setAttribute("aria-pressed", String(state.rotateViews));
     }
     if (state.rotateTimer) { clearInterval(state.rotateTimer); state.rotateTimer = null; }
     if (state.rotateViews) {
       state.rotateTimer = setInterval(() => {
-        const order = ["list", "flyers", "calendar"];
+        if (document.hidden || document.querySelector(".menu-popup-panel.open") || qs("flyer-viewer")?.open || qs("about-dialog")?.open) return;
+        const order = ["list", "flyers", "split", "calendar"];
         const idx = order.indexOf(state.showView);
         showView(order[(idx + 1) % order.length]);
       }, 8000);
@@ -466,21 +473,24 @@ function setupShowViews() {
   }
 
   viewBtns.forEach((btn) => btn.addEventListener("click", () => {
-    showView(btn.getAttribute("data-view") || "calendar");
+    showView(btn.getAttribute("data-view") || "flyers");
     setRotate(false);
   }));
+  qs("view-select")?.addEventListener("change", (e) => {
+    showView(e.target.value);
+    setRotate(false);
+  });
 
   rotateBtn?.addEventListener("click", () => setRotate(!state.rotateViews));
   reduced.addEventListener?.("change", () => { if (reduced.matches) setRotate(false); });
 
-  showView("calendar");
+  showView("flyers");
   setRotate(false);
 }
 
 function renderEvents() {
   const list = qs("events-list");
-  const filter = qs("venue-filter");
-  if (!list || !filter) return;
+  if (!list) return;
 
   const venue = getSelectedVenue();
   const events = state.events
@@ -491,16 +501,16 @@ function renderEvents() {
 
   if (events.length === 0) {
     list.innerHTML = `<div class="empty-note"><p class="show-title" style="margin:0 0 .25rem;">No shows listed for this view yet.</p><p class="quiet" style="margin:0;">Check the monthly calendar or switch venue.</p></div>`;
-    setStatus("events-status", "No upcoming shows found for this filter.", "");
     return;
   }
 
   list.innerHTML = events.map((event) => {
     const venueLabel = event.venue === "howdy" ? "Howdy" : "Farewell";
     const title = event.performers.length ? event.performers.join(", ") : event.title;
-    const detail = [event.time, event.suggestedPrice, event.ageRestriction].filter(Boolean).join(" · ");
-    const ticket = event.ticketLink
-      ? `<a class="tag" href="${escapeHtml(event.ticketLink)}" target="_blank" rel="noopener noreferrer">Tickets / info</a>`
+    const detail = [event.suggestedPrice, event.ageRestriction].filter(Boolean).join(" · ");
+    const ticketHref = safeHref(event.ticketLink);
+    const ticket = ticketHref
+      ? `<a class="tag" href="${escapeHtml(ticketHref)}" target="_blank" rel="noopener noreferrer">Tickets / info</a>`
       : "";
     const ics = buildIcsDataUrl(event);
     const flyer = event.imageUrl
@@ -542,6 +552,13 @@ function icsDate(dateStr) {
 
 function buildIcsDataUrl(event) {
   const dt = icsDate(event.date);
+  const dtEnd = (() => {
+    const m = String(event.date || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return "19700101";
+    const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + 1));
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}`;
+  })();
   const venueName = event.venue === "howdy" ? "Howdy" : "Farewell";
   const location = event.venue === "howdy" ? "Howdy, 6523 Stadium Dr, Kansas City, MO 64129" : "Farewell, 6515 Stadium Dr, Kansas City, MO 64129";
   const summary = `${event.title} (${venueName})`;
@@ -556,7 +573,7 @@ function buildIcsDataUrl(event) {
     `UID:${escapeIcs(uid)}`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z")}`,
     `DTSTART;VALUE=DATE:${dt || "19700101"}`,
-    `DTEND;VALUE=DATE:${dt || "19700101"}`,
+    `DTEND;VALUE=DATE:${dtEnd}`,
     `SUMMARY:${escapeIcs(summary)}`,
     `LOCATION:${escapeIcs(location)}`,
     `DESCRIPTION:${escapeIcs(desc)}`,
@@ -579,10 +596,14 @@ function escapeIcs(value) {
 
 function renderMenuPopup() {
   const grid = qs("menu-popup-grid");
-  if (!grid || !state.site || !state.site.menus) return;
+  if (!grid) return;
+  if (!state.site?.menus) {
+    grid.innerHTML = `<p class="menu-note">Menu unavailable right now.</p>`;
+    return;
+  }
   const drinks = state.site.menus.drinks || { categories: [] };
   const food = state.site.menus.food || { categories: [] };
-  const byName = new Map((drinks.categories || []).map((c) => [c.name, c]));
+  const byName = new Map((drinks.categories || []).filter(Boolean).map((c) => [c.name, c]));
   const order = ["Cocktails", "Domestics", "Boulevard", "Craft/Import", "Booze-Free", "Seasonal"];
   const itemHtml = (item) => `
           <div class="menu-item">
@@ -590,7 +611,7 @@ function renderMenuPopup() {
             ${item.description ? `<div class="menu-item-desc">${escapeHtml(item.description)}</div>` : ""}
           </div>`;
   const catHtml = (cat, banner) => {
-    const items = (cat.items || []).map((item, i) => {
+    const items = (cat.items || []).filter(Boolean).map((item, i) => {
       let html = itemHtml(item);
       if (banner === "/img/menu/ctails.png" && i === 1) {
         html += `<div class="cowboy"><img src="/img/menu/ohel.png" alt="" loading="lazy" /></div>`;
@@ -621,10 +642,10 @@ function renderMenuPopup() {
       seen.add(name);
     }
   }
-  for (const c of drinks.categories || []) {
+  for (const c of (drinks.categories || []).filter(Boolean)) {
     if (!seen.has(c.name)) sections.push(catHtml(c, null));
   }
-  for (const c of food.categories || []) sections.push(catHtml(c, null));
+  for (const c of (food.categories || []).filter(Boolean)) sections.push(catHtml(c, null));
   grid.innerHTML = sections.join("") + `<div class="menu-popup-footer"><img src="/img/menu/beerd.png" alt="" loading="lazy" /><span>Want a specific liquor? Look at the wall.</span><img src="/img/menu/beere.png" alt="" loading="lazy" /></div>`;
 }
 
@@ -634,189 +655,54 @@ function setupMenuPopup() {
   const overlay = qs("menu-overlay");
   const closeBtn = qs("menu-close");
   if (!panel || !overlay) return;
+  panel.inert = true;
+  let lastOpener = null;
+  let lastOverflow = "";
+  const focusables = () =>
+    Array.from(panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter((el) => !el.disabled && el.getClientRects().length > 0);
   const open = () => {
+    lastOpener = document.activeElement;
+    lastOverflow = document.body.style.overflow;
     renderMenuPopup();
     overlay.classList.add("open");
     panel.classList.add("open");
+    panel.inert = false;
     panel.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    history.pushState(null, "", "#menu");
     if (closeBtn) closeBtn.focus();
   };
   const close = () => {
     overlay.classList.remove("open");
     panel.classList.remove("open");
+    panel.inert = true;
     panel.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    document.body.style.overflow = lastOverflow;
+    if (location.hash === "#menu") history.replaceState(null, "", location.pathname + location.search);
+    if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
   };
   if (openBtn) openBtn.addEventListener("click", open);
   if (closeBtn) closeBtn.addEventListener("click", close);
   overlay.addEventListener("click", close);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && panel.classList.contains("open")) close();
+    if (!panel.classList.contains("open")) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key === "Tab") {
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener("popstate", () => {
+    if (location.hash !== "#menu" && panel.classList.contains("open")) close();
   });
   document.querySelectorAll('a[href="#menu"]').forEach((a) => {
     a.addEventListener("click", (e) => { e.preventDefault(); open(); });
   });
-}
-
-function readLocalNotes() {
-  try {
-    const raw = localStorage.getItem(LOCAL_NOTES_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeLocalNote(note) {
-  const notes = readLocalNotes();
-  notes.unshift(note);
-  localStorage.setItem(LOCAL_NOTES_KEY, JSON.stringify(notes.slice(0, 30)));
-}
-
-function renderNotes() {
-  const track = qs("notes-track");
-  if (!track) return;
-
-  const items = state.guestbook.length ? state.guestbook : [{ name: "farewell/howdy", text: "leave a note...", color: "#b0ee00ff" }];
-  const renderItems = (prefix) => items.map((entry, i) => {
-    const color = /^#[0-9a-fA-F]{6,8}$/.test(entry.color || "") ? entry.color : "#00e2ffff";
-    return `<span class="note" data-idx="${prefix}-${i}">
-      <span class="note-name" style="color:${escapeHtml(color)}">${escapeHtml(entry.name || "anon")}</span>
-      <span class="note-text">${escapeHtml(entry.text || "")}</span>
-      <span class="note-mark" aria-hidden="true">✦</span>
-    </span>`;
-  }).join("");
-
-  // Duplicate content for seamless loop.
-  track.innerHTML = renderItems("a") + renderItems("b");
-  applyNotesSettings();
-}
-
-function applyNotesSettings() {
-  const track = qs("notes-track");
-  const pauseBtn = qs("notes-pause");
-  const speedSel = qs("notes-speed");
-  if (!track) return;
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pxPerSec = SPEEDS[state.notes.speed] || SPEEDS.slow;
-  // Half width because content is duplicated for looping.
-  const oneSetWidth = Math.max(track.scrollWidth / 2, 300);
-  const duration = Math.max(20, Math.round(oneSetWidth / pxPerSec));
-  track.style.setProperty("--notes-duration", `${duration}s`);
-
-  const paused = state.notes.paused || reduced;
-  track.classList.toggle("paused", paused);
-  track.style.transform = paused ? `translateX(${-state.notes.offset}px)` : "";
-
-  if (pauseBtn) {
-    pauseBtn.textContent = paused ? "Play" : "Pause";
-    pauseBtn.setAttribute("aria-pressed", String(paused));
-  }
-  if (speedSel) speedSel.value = state.notes.speed;
-}
-
-function nudgeNotes(direction) {
-  const track = qs("notes-track");
-  if (!track) return;
-  const step = 220;
-  const oneSetWidth = Math.max(track.scrollWidth / 2, 1);
-  state.notes.offset = (state.notes.offset + (direction * step) + oneSetWidth) % oneSetWidth;
-  state.notes.paused = true;
-  savePrefs();
-  applyNotesSettings();
-}
-
-function setupNotesControls() {
-  const track = qs("notes-track");
-  const windowEl = qs("notes-window");
-  const pauseBtn = qs("notes-pause");
-  const prevBtn = qs("notes-prev");
-  const nextBtn = qs("notes-next");
-  const speedSel = qs("notes-speed");
-
-  pauseBtn?.addEventListener("click", () => {
-    state.notes.paused = !state.notes.paused;
-    savePrefs();
-    applyNotesSettings();
-  });
-  prevBtn?.addEventListener("click", () => nudgeNotes(-1));
-  nextBtn?.addEventListener("click", () => nudgeNotes(1));
-  speedSel?.addEventListener("change", () => {
-    state.notes.speed = speedSel.value;
-    savePrefs();
-    applyNotesSettings();
-  });
-
-  // pause for readability; don't override a saved manual pause
-  const pauseOn = () => track?.classList.add("paused");
-  const pauseOff = () => { if (!state.notes.paused && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) track?.classList.remove("paused"); };
-  windowEl?.addEventListener("mouseenter", pauseOn);
-  windowEl?.addEventListener("mouseleave", pauseOff);
-  windowEl?.addEventListener("focusin", pauseOn);
-  windowEl?.addEventListener("focusout", pauseOff);
-
-  window.addEventListener("resize", () => applyNotesSettings());
-  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", () => applyNotesSettings());
-}
-
-async function submitNote(event) {
-  event.preventDefault();
-  const nameEl = qs("note-name");
-  const textEl = qs("note-text");
-  const statusEl = qs("note-status");
-  const name = (nameEl?.value || "").trim().slice(0, 40);
-  const text = (textEl?.value || "").trim().slice(0, 240);
-
-  if (!text) {
-    if (statusEl) { statusEl.textContent = "Write a note first."; statusEl.className = "status error"; }
-    return;
-  }
-
-  const payload = { name: name || "anon", text, color: "#b0ee00ff", created_at: new Date().toISOString() };
-  const endpoint = state.site?.site?.guestbook_endpoint || "";
-
-  if (endpoint) {
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      if (statusEl) { statusEl.textContent = "Thanks — your note was sent for review."; statusEl.className = "status ok"; }
-      if (textEl) textEl.value = "";
-      updateNoteCount();
-      return;
-    } catch {
-      if (statusEl) { statusEl.textContent = "Could not send note right now. Saved locally on this device."; statusEl.className = "status error"; }
-    }
-  } else {
-    if (statusEl) { statusEl.textContent = "Note saved locally (publishing endpoint not connected yet)."; statusEl.className = "status ok"; }
-  }
-
-  writeLocalNote(payload);
-  state.guestbook.unshift({ name: payload.name, text: payload.text, color: payload.color });
-  renderNotes();
-  if (textEl) textEl.value = "";
-  updateNoteCount();
-}
-
-function updateNoteCount() {
-  const textEl = qs("note-text");
-  const countEl = qs("note-count");
-  if (!textEl || !countEl) return;
-  countEl.textContent = `${textEl.value.length} / 240`;
-}
-
-function setupNoteForm() {
-  const form = qs("note-form");
-  const textEl = qs("note-text");
-  form?.addEventListener("submit", submitNote);
-  textEl?.addEventListener("input", updateNoteCount);
-  updateNoteCount();
 }
 
 function hydrateSiteMeta() {
@@ -836,7 +722,6 @@ function hydrateSiteMeta() {
 }
 
 async function init() {
-  loadPrefs();
   setupMenuPopup();
   setupAbout();
   setupCalendar();
@@ -856,19 +741,21 @@ async function init() {
     state.archive = Array.isArray(archiveData.events) ? archiveData.events.map(normalizeEvent) : [];
   } catch (err) {
     console.error(err);
+    state.loadFailed = true;
     setStatus("events-status", "Could not load site data. Try refreshing.", "error");
-    setStatus("menu-status", "Could not load menu data.", "error");
     state.site = { site: { name: "Farewell / Howdy", tagline: "Live music, drinks, food, and community." }, meta: {} };
     state.events = [];
     state.archive = [];
   }
 
   hydrateSiteMeta();
-  renderEvents();
-  renderFlyerWall();
-  renderMenuPopup();
-  if (location.hash === "#menu") document.getElementById("menu-open")?.click();
-  renderCalendar();
+  if (!state.loadFailed) {
+    renderEvents();
+    renderFlyerWall();
+    renderMenuPopup();
+    if (location.hash === "#menu") document.getElementById("menu-open")?.click();
+    renderCalendar();
+  }
 }
 
 init();

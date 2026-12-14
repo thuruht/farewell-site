@@ -73,7 +73,7 @@ const BROWSER_GAMES = [
     desc: "Horizontal scrolling shooter with radar scanner, smart bombs, and rescue.",
     ratio: 73 / 60,
     accent: "#00e2ffff",
-    keysSummary: "Arrows · Space · Z · H",
+    keysSummary: "Arrows · A · D · Space · Z · H",
     controls: [["Move", "Arrows"], ["Fire", "Space"], ["Bomb", "D / Z"], ["Hyperspace", "H"], ["Reverse", "A"], ["Start", "Enter"]]
   },
   {
@@ -263,7 +263,7 @@ function renderBrowserGames() {
 }
 
 function formatArcadeControls(game) {
-  const isDos = game.platform?.toLowerCase() === "windows" || game.romFile?.toLowerCase().endsWith(".jsdos");
+  const isDos = game.platform?.toLowerCase() === "windows" || game.romFile?.toLowerCase().endsWith(".jsdos") || game.romFile?.toLowerCase().endsWith(".iso");
   if (isDos) {
     return [["Controls", "Keyboard & Mouse"], ["Menu", "DOS sidebar"]];
   }
@@ -324,7 +324,9 @@ function getFilteredArcadeGames() {
       const genres = Array.isArray(game.genre) ? game.genre.join(" ").toLowerCase() : "";
       return name.includes(query) || platform.includes(query) || genres.includes(query);
     });
-    if (state.filter !== "popular" && state.filter !== "all") {
+    if (state.filter === "popular") {
+      list = list.filter((game) => game.popular);
+    } else if (state.filter !== "all") {
       list = list.filter((game) => game.platform === state.filter);
     }
     return list;
@@ -392,7 +394,7 @@ function renderArcadeGrid() {
       statusEl.classList.remove("error");
     } else if (state.romProxyAvailable === false) {
       statusEl.textContent =
-        "ROM proxy (/api/rom) is unavailable on plain static servers — run `python3 scripts/dev-server.py` or `npx wrangler dev` to play Retro Arcade ROMs locally.";
+        "Retro Arcade games need the full site — the browser classics still work.";
       statusEl.classList.add("error");
     } else {
       statusEl.textContent = "";
@@ -499,6 +501,7 @@ function openGameModal({ title, meta, src, ratio, controls, trigger }) {
   }
 
   frame.style.setProperty("--game-ratio", String(ratio || 4 / 3));
+  frame.title = title || "Game cabinet";
 
   if (controlsEl) {
     controlsEl.replaceChildren();
@@ -512,13 +515,6 @@ function openGameModal({ title, meta, src, ratio, controls, trigger }) {
     }
   }
 
-  frame.src = src;
-  if (typeof dialog.showModal === "function") {
-    dialog.showModal();
-  } else {
-    dialog.setAttribute("open", "");
-  }
-
   const focusFrame = () => {
     try {
       frame.focus();
@@ -528,6 +524,12 @@ function openGameModal({ title, meta, src, ratio, controls, trigger }) {
     }
   };
   frame.addEventListener("load", focusFrame, { once: true });
+  frame.src = src;
+  if (typeof dialog.showModal === "function") {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
 }
 
 function closeGameModal() {
@@ -574,7 +576,7 @@ function setupModal() {
     if (document.fullscreenElement) {
       document.exitFullscreen?.();
     } else {
-      target.requestFullscreen?.().catch(() => {});
+      Promise.resolve(target.requestFullscreen?.()).catch(() => {});
     }
   });
 }
