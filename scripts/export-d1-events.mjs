@@ -34,6 +34,14 @@ function normalizeDate(value) {
   return null;
 }
 
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function dateTitle(isoDate) {
+  const d = new Date(`${isoDate}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return isoDate;
+  return `${WEEKDAYS[d.getUTCDay()]}, ${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+
 function parseJsonArray(value) {
   if (Array.isArray(value)) return value.map(String).filter(Boolean);
   if (typeof value !== 'string' || !value.trim()) return [];
@@ -86,7 +94,7 @@ for (const row of rows) {
   seen.add(id);
 
   const performers = parseJsonArray(row.performers);
-  const title = cleanText(row.title) || (performers.length ? performers.join(' / ') : 'TBA');
+  const title = cleanText(row.title) || (performers.length ? performers.join(' / ') : dateTitle(date));
 
   normalized.push({
     id,
