@@ -118,10 +118,10 @@ section[id] { scroll-margin-top: var(--sticky-offset); }
 .venue-strip { display: flex; align-items: center; gap: 0.6rem; min-width: 0; flex-wrap: wrap; }
 .venue-chip { display: flex; align-items: center; gap: 0.5rem; min-width: 0; text-decoration: none; color: inherit; border-radius: 8px; padding: 0.05rem 0.35rem; margin: -0.05rem -0.35rem; }
 a.venue-chip:hover { background: #f5f1e80d; }
-a.venue-chip.farewell:hover { background: #cda8ff16; }
-a.venue-chip.howdy { background: #c9649c10; }
-a.venue-chip.farewell { background: #9ac6cc10; }
-a.venue-chip.howdy:hover { background: #fc86cf16; }
+a.venue-chip.farewell { background: linear-gradient(rgba(11,11,14,.78), rgba(11,11,14,.86)), url("/img/brtxtr.webp") center 30% / cover no-repeat; box-shadow: inset 0 0 0 1px #f5f1e81a; }
+a.venue-chip.howdy { background: linear-gradient(rgba(11,11,14,.78), rgba(11,11,14,.86)), url("/img/brtxtr.webp") center 65% / cover no-repeat; box-shadow: inset 0 0 0 1px #f5f1e81a; }
+a.venue-chip.farewell:hover { background: linear-gradient(rgba(11,11,14,.64), rgba(11,11,14,.76)), url("/img/brtxtr.webp") center 30% / cover no-repeat; }
+a.venue-chip.howdy:hover { background: linear-gradient(rgba(11,11,14,.64), rgba(11,11,14,.76)), url("/img/brtxtr.webp") center 65% / cover no-repeat; }
 .venue-chip .mascot { width: 44px; height: 44px; animation: none; }
 .venue-chip.farewell .mascot { filter: drop-shadow(0 4px 10px #cda8ff2e); }
 .venue-chip.howdy .mascot { filter: drop-shadow(0 4px 10px #fc86cf2e); }
