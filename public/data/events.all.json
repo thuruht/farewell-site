@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": 1,
     "timezone": "America/Chicago",
-    "last_published": "2026-12-14T21:12:02.058Z",
+    "last_published": "2026-12-18T05:30:16.962Z",
     "source": "exported-from-farwhy_uni-d1",
     "kind": "all"
   },
@@ -6998,6 +6998,31 @@
       "is_featured": false,
       "source": "flyer-eater",
       "slack_ts": "1792778949.494469"
+    },
+    {
+      "id": "cal_farewell_2026-12-19",
+      "title": "Farewell Winter Formal Fundraiser / ft. ME044 / Siilk / Yeah Right! / Horseboy / Telecom Steeples",
+      "date": "2026-12-19",
+      "time": null,
+      "venue": "farewell",
+      "imageUrl": null,
+      "description": null,
+      "suggestedPrice": null,
+      "ticketLink": null,
+      "ageRestriction": "No re-entry to Farewell if under 21",
+      "performers": [
+        "Farewell Winter Formal Fundraiser",
+        "ft. ME044",
+        "Siilk",
+        "Yeah Right!",
+        "Horseboy",
+        "Telecom Steeples"
+      ],
+      "tags": [],
+      "status": "active",
+      "is_featured": false,
+      "source": "calendar",
+      "slack_ts": null
     },
     {
       "id": "event_42ea62a7-290e-41ba-bdc5-6ccba3fdb611",
