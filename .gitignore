@@ -40,3 +40,7 @@ browser-games-main/
 # Nested independent repos (local only — gitlinks break Workers Builds clone)
 flyer_eater/
 farwhy_uni/
+
+# Root design assets (not served by the site; too large for git)
+MENU.png
+ppr.png

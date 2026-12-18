@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15120f">
+  <meta name="description" content="Farewell/Howdy: The Reassessment — a DIY survival sim inspired by real KC reassessment reporting. A fictional game with fictional events, characters, errands, and map.">
+  <title>Farewell/Howdy: The Reassessment — A Guide to DIY Survival</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f2c14e'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Georgia,serif' font-weight='700' text-anchor='middle'%3EF/H%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/title.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/overlays.css">
+  <link rel="stylesheet" href="css/minigames.css">
+  <link rel="stylesheet" href="css/walkabout.css">
+</head>
+<body>
+
+  <!-- ============ SVG SPRITE ============ -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-cash" viewBox="0 0 24 24">
+        <rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>
+        <path d="M6 9.5v5M18 9.5v5"/>
+      </symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24">
+        <path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9z"/><path d="M17 10h1.6a2.4 2.4 0 0 1 0 4.8H17"/>
+        <path d="M8 3.5c0 1.2 1 1.4 1 2.5M12 3.5c0 1.2 1 1.4 1 2.5"/>
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8z"/>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9L12 2.8z"/>
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2.5 12s3.5-6.2 9.5-6.2S21.5 12 21.5 12s-3.5 6.2-9.5 6.2S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/>
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="m3 6 5.5-2 7 2 5.5-2v14l-5.5 2-7-2L3 20V6z"/><path d="M8.5 4v14M15.5 6v14"/>
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24">
+        <path d="M14.5 6.5a4.5 4.5 0 0 0-6 5.8L3 17.8 6.2 21l5.5-5.5a4.5 4.5 0 0 0 5.8-6l-2.8 2.8-2.5-.5-.5-2.5 2.8-2.8z"/>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/>
+      </symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5z"/><path d="m16 9 5 6M21 9l-5 6"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 6.8"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.8c1 3.5 5.3 5.4 5.3 10.4A5.3 5.3 0 0 1 12 18.5a5.3 5.3 0 0 1-5.3-5.3c0-2 .8-3.4 1.8-4.6.2 1.4.7 2.4 1.8 2.9C10.1 8.2 10.5 5.2 12 2.8z"/><path d="M9.8 20.5h4.4"/></symbol>
+      <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2.5h4v4l2.2 3.2v9.8a2 2 0 0 1-2 2h-4.4a2 2 0 0 1-2-2V9.7L10 6.5v-4z"/><path d="M7.8 12.5h8.4M10 2.5h4"/></symbol>
+      <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M5 20h14M7 16.5h10v3.5H7zM9 16.5v-3.2c0-.8-.6-1.2-1.3-1.7-1-.7-1.2-1.8-.7-2.9.6-1.4 2.2-2 4-1.4 1.2.4 2 1.5 2 2.8V13c0 .8-.5 1.2-1.2 1.7-.6.4-.8.9-.8 1.8"/></symbol>
+      <symbol id="i-rose" viewBox="0 0 24 24">
+        <path d="M12 21V10"/><path d="M12 14c-3.6.2-5.5-1.4-6-4.6 3.4-.3 5.5 1 6 4.6zM12 17.5c3.2.2 5-1.2 5.4-4.2-3-.3-4.9.9-5.4 4.2z"/>
+        <path d="M12 10c-2.2-1.8-2.6-4.4-.8-6.1 1-1 2.2-1 3 0 1.6 1.7 1 4.2-.8 5.8-.4.4-1 .4-1.4.3z"/><path d="M9.2 6.7c1 1.3 3.2 2.4 5.6 1.4"/>
+      </symbol>
+      <symbol id="i-lobby" viewBox="0 0 24 24">
+        <path d="M3 20h18M5 20V9h14v11M4 9l8-5 8 5M9 20v-5h6v5M9 11.5h6"/>
+      </symbol>
+      <symbol id="i-ghost" viewBox="0 0 24 24">
+        <path d="M5 20V10a7 7 0 0 1 14 0v10l-2.3-1.8L14.3 20 12 18.2 9.7 20 7.3 18.2 5 20z"/><circle cx="9.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="14.5" cy="10.5" r=".8" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l3 3M13.5 9.5l2 2"/>
+      </symbol>
+      <symbol id="i-people" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/>
+        <path d="M16 5.3a3 3 0 0 1 0 5.4M17 13.2a5 5 0 0 1 4 4.8v2"/>
+      </symbol>
+      <symbol id="i-train" viewBox="0 0 24 24">
+        <rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 21l2-4M16 21l-2-4M8.5 14h.01M15.5 14h.01"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/></symbol>
+      <symbol id="i-rest" viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5 8.5 8.5 0 1 0 19 14.5z"/><path d="M15 4.5v.01M18.5 7.5v.01"/></symbol>
+      <symbol id="i-handcuff" viewBox="0 0 24 24"><circle cx="7" cy="15" r="4"/><circle cx="17" cy="9" r="4"/><path d="M10.2 12.2 13.8 11M3 19.5 1.5 21M21 4.5 22.5 3"/></symbol>
+
+      <!-- mascot art: canonical images from farewellcafe.com -->
+    </defs>
+  </svg>
+
+  <div id="app">
+    <!-- ============ TITLE SCREEN ============ -->
+    <section id="screen-title" class="screen screen--title" aria-label="Title screen">
+      <div class="title-bg" aria-hidden="true">
+        <div class="title-bg__noise"></div>
+        <div class="poster-wall">
+          <div class="flyer flyer--a"><span>LEEDS DIY</span><b>NO<br>COVER?</b><i>NOTAFLOF</i></div>
+          <div class="flyer flyer--b"><span>FRI · 6515 STADIUM DR</span><b>FAREWELL<br><em>/</em> HOWDY</b><i>ALL AGES · ALL NIGHT · NO HOT WATER</i></div>
+          <div class="flyer flyer--c"><span>LIVE MUSIC</span><b>HOWDY<br>HANK SAYS HI</b><i>MR. SAD COOKIE APPROVES · SADLY</i></div>
+          <div class="flyer flyer--d"><span>JACKSON COUNTY</span><b>THE<br>RE-<br>ASSESSMENT</b><i>1,100% · APPEAL · 2026 SETTLEMENT</i></div>
+          <div class="flyer flyer--e"><span>COFFEE · PUNK · MUTUAL AID</span><b>SAVE<br>THE<br>TOILET</b><i>BENEFIT FOR THE PLUMBING</i></div>
+        </div>
+      </div>
+
+      <div class="title-top">
+        <span class="brand-chip">F/H PRESENTS</span>
+        <span class="title-top__addr">6515 &amp; 6523 Stadium Dr · Leeds · Kansas City, MO</span>
+        <span class="title-top__stamp">ASSESSED 2023 · APPEALED 2025 · SETTLED 2026</span>
+      </div>
+
+      <div class="title-main">
+        <div class="title-lockup">
+          <div class="title-kicker"><span class="tape">A DIY SURVIVAL SIM</span> <span>FICTIONAL GAME · REAL REASSESSMENT FACTS</span></div>
+          <h1 class="title-logo" aria-label="Farewell/Howdy: The Reassessment">
+            <span class="title-logo__top">FAREWELL<span class="slash">/</span>HOWDY</span>
+            <span class="title-logo__sub">THE REASSESSMENT</span>
+          </h1>
+          <p class="title-tag">A Guide to DIY Survival.</p>
+          <p class="title-blurb">Six weeks. Two underground venues. Jackson County says Farewell went from $56,000 to nearly $700,000 overnight. Run shows, sell coffee, plunge the toilet, and keep Howdy Hank and Mr. Sad Cookie (the Farewell moon) from being taxed out of Leeds. Reassessment facts are real; the story, events, and map are fiction.</p>
+
+          <div class="title-actions">
+            <button id="btn-enter" class="btn btn--enter" type="button">
+              <span class="btn--enter__main">ENTER</span>
+              <span class="btn--enter__sub">(pay what you can)</span>
+              <span class="btn--enter__arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="title-secondary">
+              <button id="btn-continue" class="btn btn--ghost hidden" type="button">CONTINUE</button>
+              <button id="btn-title-help" class="btn btn--ghost" type="button">HOW TO PLAY</button>
+            </div>
+          </div>
+          <div class="pwyc-row" aria-label="Pay what you can options">
+            <span class="pwyc-label">TICKET</span>
+            <span class="pwyc-chip is-on">$0</span>
+            <span class="pwyc-chip">$5</span>
+            <span class="pwyc-chip">$10</span>
+            <span class="pwyc-chip">$20</span>
+            <span class="pwyc-note">IOUs accepted · guilt optional</span>
+          </div>
+        </div>
+
+        <div class="title-howdy" aria-hidden="true">
+          <div class="title-howdy__bubble title-howdy__bubble--moon">They can’t tax a mascot.</div>
+          <div class="title-howdy__bubble title-howdy__bubble--hank">They can try.</div>
+          <div class="mascot-pair mascot-pair--title">
+            <img class="mascot mascot--moon mascot--title" src="img/farewell-moon-mr-sad-cookie.png" alt="Mr. Sad Cookie, the Farewell moon mascot" width="360" height="320" decoding="async" draggable="false">
+            <img class="mascot mascot--hank mascot--title" src="img/howdy-hank.png" alt="Howdy Hank, the cowboy mascot" width="360" height="340" decoding="async" draggable="false">
+          </div>
+          <div class="title-howdy__caption">HOWDY HANK &amp; MR. SAD COOKIE · house mascots</div>
+        </div>
+      </div>
+
+      <div class="title-ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>JACKSON COUNTY REASSESSMENT</span><i>✦</i><span>TAX BILL $400 DUE FRIDAY</span><i>✦</i><span>TOILET: BLOCKED</span><i>✦</i><span>COFFEE: $3</span><i>✦</i><span>NO HOT WATER, NO PROBLEM</span><i>✦</i><span>ALL AGES WELCOME</span><i>✦</i><span>HOWDY HANK &amp; MR. SAD COOKIE</span><i>✦</i>
+          <span>JACKSON COUNTY REASSESSMENT</span><i>✦</i><span>TAX BILL $400 DUE FRIDAY</span><i>✦</i><span>TOILET: BLOCKED</span><i>✦</i><span>COFFEE: $3</span><i>✦</i><span>NO HOT WATER, NO PROBLEM</span><i>✦</i><span>ALL AGES WELCOME</span><i>✦</i><span>HOWDY HANK &amp; MR. SAD COOKIE</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GAME SCREEN ============ -->
+    <section id="screen-game" class="screen screen--game hidden" aria-label="Game">
+      <header id="hud" class="hud"></header>
+      <div id="orders-bar" class="orders-bar"></div>
+      <main id="phase-root" class="phase-root" tabindex="-1"></main>
+      <footer class="game-foot">
+        <span>FAREWELL/HOWDY · 6515 &amp; 6523 Stadium Dr · Leeds · Kansas City, MO</span>
+        <span class="game-foot__right"><button class="foot-link" type="button" data-walkabout>Walk Leeds</button><span>·</span><button class="foot-link" type="button" data-open-help>How to play</button><span>·</span><span>Volunteer-run since forever</span></span>
+      </footer>
+    </section>
+
+    <!-- ============ ENDING SCREEN ============ -->
+    <section id="screen-ending" class="screen screen--ending hidden" aria-label="Ending">
+      <div id="ending-root"></div>
+    </section>
+  </div>
+
+  <!-- overlays -->
+  <div id="overlay-root"></div>
+  <div id="walk-root" hidden></div>
+  <div id="minigame-layer" aria-live="polite"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/overlays.js"></script>
+  <script src="js/walkabout.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

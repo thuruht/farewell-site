@@ -95,6 +95,15 @@ const BROWSER_GAMES = [
     accent: "#f5f1e8ff",
     keysSummary: "Arrows / A·W·D · Space",
     controls: [["Rotate", "← → / A D"], ["Thrust", "↑ / W"], ["Abort", "Space"], ["Select / Start", "Enter"]]
+  },  {
+    slug: "farewell-howdy",
+    name: "Farewell/Howdy",
+    year: 2026,
+    desc: "DIY survival sim based on real KC reassessment. Keep shows going, pay the $400 tax bite, and survive to Week 6.",
+    ratio: 3 / 2,
+    accent: "#f2c14e",
+    keysSummary: "Arrows / WASD · Space / Enter",
+    controls: [["Move", "Arrows / WASD"], ["Action", "Space / Enter"]]
   },
   {
     slug: "gun-fight",

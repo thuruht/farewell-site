@@ -616,3 +616,29 @@ input.note-text-input::placeholder { color: #f5f1e87a; -webkit-text-stroke: 0; }
   .game-card { transition: none; }
   .game-card:hover { transform: none; }
 }
+
+
+/* Tooltip */
+.tooltip { position: relative; cursor: help; }
+.tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: #f9fafb;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  transition: opacity .15s;
+  width: max-content;
+  max-width: 22ch;
+  z-index: 90;
+}
+.tooltip:hover::before,
+.tooltip:focus-visible::before { opacity: 1; }
